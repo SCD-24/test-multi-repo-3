@@ -5,14 +5,16 @@
  * one field it cares about without restating a whole Snapshot.
  */
 
-import type {
-  AnomalyRecord,
-  Bucket,
-  DeviceHealth,
-  Kpis,
-  Metric,
-  Reading,
-  Snapshot,
+import {
+  METRICS,
+  type AnomalyRecord,
+  type Bucket,
+  type DeviceHealth,
+  type Kpis,
+  type Metric,
+  type MetricSummary,
+  type Reading,
+  type Snapshot,
 } from '../types';
 
 export const BASE_TS = 1_700_000_000_000;
@@ -62,16 +64,38 @@ export function makeAnomaly(overrides: Partial<AnomalyRecord> = {}): AnomalyReco
   };
 }
 
+/** Plausible per-metric averages, matching the generator's operating ranges. */
+const METRIC_AVERAGES: Record<Metric, number> = {
+  temperature: 22,
+  humidity: 45,
+  power_draw: 120,
+};
+
+export function makeMetricSummary(
+  metric: Metric,
+  overrides: Partial<MetricSummary> = {},
+): MetricSummary {
+  const avg = METRIC_AVERAGES[metric];
+  return { metric, avg, min: avg - 2, max: avg + 2, p95: avg + 1.5, count: 12, ...overrides };
+}
+
+/**
+ * A KPI payload as the Analytics API would actually serve it.
+ *
+ * `byMetric` carries every metric, because the API builds it by mapping over
+ * its full metric list — a metric with no readings arrives with `count: 0`, it
+ * does not go missing. `totalReadings` is summed from those counts rather than
+ * hard-coded so the fixture cannot state a total the entries contradict.
+ */
 export function makeKpis(overrides: Partial<Kpis> = {}): Kpis {
-  const stats = (avg: number) => ({ avg, min: avg - 2, max: avg + 2, p95: avg + 1.5, count: 12 });
+  const byMetric = METRICS.map((metric) => makeMetricSummary(metric));
   return {
-    perMetric: {
-      temperature: stats(22),
-      humidity: stats(45),
-      power_draw: stats(120),
-    },
+    windowMs: 3_600_000,
+    totalReadings: byMetric.reduce((sum, summary) => sum + summary.count, 0),
+    deviceCount: 12,
     activeDevices: 11,
     anomalyCount: 3,
+    byMetric,
     ...overrides,
   };
 }

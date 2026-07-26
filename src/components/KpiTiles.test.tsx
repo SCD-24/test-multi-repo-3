@@ -1,6 +1,6 @@
 import { render, screen, within } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
-import { makeKpis } from '../test-utils/fixtures';
+import { makeKpis, makeMetricSummary } from '../test-utils/fixtures';
 import KpiTiles, { formatValue } from './KpiTiles';
 
 describe('KpiTiles', () => {
@@ -31,11 +31,37 @@ describe('KpiTiles', () => {
     expect(within(screen.getByTestId('kpi-anomalies')).getByText('42')).toBeInTheDocument();
   });
 
-  it('shows a placeholder for a metric the API has no stats for yet', () => {
-    render(<KpiTiles kpis={makeKpis({ perMetric: {} })} />);
+  it('renders a metric with no readings in the window as zeroes with a zero count', () => {
+    // This is what an idle metric actually looks like: the API's stats helpers
+    // return 0 for empty input rather than NaN, so the entry is still present.
+    // Only `count` separates "no data" from "genuinely zero".
+    const kpis = makeKpis({
+      byMetric: [makeMetricSummary('humidity', { avg: 0, min: 0, max: 0, p95: 0, count: 0 })],
+    });
+    render(<KpiTiles kpis={kpis} />);
+
+    const tile = within(screen.getByTestId('kpi-humidity'));
+    expect(tile.getByText('0.0 %')).toBeInTheDocument();
+    expect(tile.getByText('0')).toBeInTheDocument();
+  });
+
+  it('shows a placeholder for a metric missing from byMetric altogether', () => {
+    // The API always sends all three, so this is contract drift rather than a
+    // normal state — the tile degrades to a dash instead of rendering nothing.
+    render(<KpiTiles kpis={makeKpis({ byMetric: [] })} />);
     const tile = within(screen.getByTestId('kpi-humidity'));
     expect(tile.getByText('— %')).toBeInTheDocument();
     expect(tile.getByText('0')).toBeInTheDocument();
+  });
+
+  it('renders tiles in the declared display order, not the order received', () => {
+    const kpis = makeKpis({
+      byMetric: [makeMetricSummary('power_draw'), makeMetricSummary('temperature')],
+    });
+    render(<KpiTiles kpis={kpis} />);
+
+    const headings = screen.getAllByRole('heading', { level: 3 }).map((h) => h.textContent);
+    expect(headings.slice(0, 3)).toEqual(['Temperature', 'Humidity', 'Power Draw']);
   });
 });
 

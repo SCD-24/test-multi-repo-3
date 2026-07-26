@@ -4,4 +4,6 @@ coverage/
 *.log
 .env
 .env.*
+# The example carries no secrets and documents the API URL — keep it tracked.
+!.env.example
 .DS_Store

@@ -58,11 +58,36 @@ export interface MetricStats {
   count: number;
 }
 
-/** Fleet-wide key performance indicators. */
+/**
+ * Aggregate statistics for one metric, tagged with the metric they describe.
+ *
+ * The API sends these as a list rather than a keyed object, so the metric name
+ * travels inside each entry.
+ */
+export interface MetricSummary extends MetricStats {
+  metric: Metric;
+}
+
+/**
+ * Fleet-wide key performance indicators.
+ *
+ * Source of truth: the Analytics API's `Kpis` (its `src/domain/types.ts`), as
+ * served by `GET /api/kpis` and embedded in every `update` snapshot. `byMetric`
+ * is built there by mapping over the full metric list, so all three metrics are
+ * always present — an entry with `count: 0` means "no readings in the window",
+ * whereas a missing entry means the contract has drifted.
+ */
 export interface Kpis {
-  perMetric: Partial<Record<Metric, MetricStats>>;
+  /** Width of the API's rolling window, in milliseconds. */
+  windowMs: number;
+  /** Readings retained in that window across the whole fleet. */
+  totalReadings: number;
+  /** Devices the API knows about, whatever their liveness. */
+  deviceCount: number;
+  /** Devices currently classified `online`. */
   activeDevices: number;
   anomalyCount: number;
+  byMetric: MetricSummary[];
 }
 
 /** The full payload of one `event: update` SSE frame. */

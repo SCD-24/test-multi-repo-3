@@ -37,6 +37,17 @@ function MetricTile({ metric, stats }: { metric: Metric; stats: MetricStats | un
   );
 }
 
+/**
+ * Index the API's metric summaries for tile lookup.
+ *
+ * The API sends `byMetric` as a list, but tiles render in a fixed display
+ * order, so the list is turned into a lookup rather than iterated directly —
+ * that way the order shown never depends on the order received.
+ */
+function indexByMetric(kpis: Kpis): Map<Metric, MetricStats> {
+  return new Map(kpis.byMetric.map((summary) => [summary.metric, summary]));
+}
+
 export default function KpiTiles({ kpis }: KpiTilesProps) {
   if (!kpis) {
     return (
@@ -47,12 +58,14 @@ export default function KpiTiles({ kpis }: KpiTilesProps) {
     );
   }
 
+  const statsByMetric = indexByMetric(kpis);
+
   return (
     <section className="panel" aria-label="Fleet KPIs">
       <h2>Fleet KPIs</h2>
       <div className="kpi-tiles">
         {METRICS.map((metric) => (
-          <MetricTile key={metric} metric={metric} stats={kpis.perMetric[metric]} />
+          <MetricTile key={metric} metric={metric} stats={statsByMetric.get(metric)} />
         ))}
         <div className="kpi-tile" data-testid="kpi-active-devices">
           <h3>Active Devices</h3>

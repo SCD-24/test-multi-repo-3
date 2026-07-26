@@ -1,12 +1,11 @@
 import { describe, expect, it, vi } from 'vitest';
 import { ApiError, fetchAnomalies, fetchDevices, fetchKpis, hydrate } from './client';
 import type { AnomalyRecord, DeviceHealth, Kpis } from '../types';
+import { makeKpis } from '../test-utils/fixtures';
 
-const kpis: Kpis = {
-  perMetric: { temperature: { avg: 21, min: 19, max: 24, p95: 23.5, count: 40 } },
-  activeDevices: 11,
-  anomalyCount: 2,
-};
+// Built from the shared fixture so this file cannot drift from the API's real
+// KPI shape independently of the rest of the suite.
+const kpis: Kpis = makeKpis({ anomalyCount: 2 });
 
 const devices: DeviceHealth[] = [
   { deviceId: 'dev-north-1', siteId: 'site-north', status: 'online', lastSeenTs: 1000 },
