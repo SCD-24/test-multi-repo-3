@@ -1,4 +1,4 @@
-# Dashboard
+# Dashboard + Analytics API
 
 React + Vite operator view for the telemetry pipeline. It hydrates from the Analytics API over
 REST, then follows a live SSE stream. It is the tail of the pipeline: it owns no data and stores
@@ -6,14 +6,33 @@ nothing — everything on screen came from the API within the last window.
 
 Panels: fleet KPIs, per-metric time series, device health, and recent anomalies.
 
+## Two processes, one repo
+
+The Analytics API was migrated here from `new-test2`. It lives in `server/` and is still a
+*separate process* with its own runtime, tsconfig and test project — nothing is shared with the
+browser bundle except this repo.
+
+| Path | What it is | Runtime |
+| --- | --- | --- |
+| `src/`, `vite.config.ts` | Dashboard bundle | browser (jsdom in tests) |
+| `server/src/`, `server/test/` | Analytics API | node |
+
+`tsconfig.json` excludes `server/`, which has its own NodeNext config; `vitest.workspace.ts` runs
+both test projects (jsdom and node) in one `npm test`.
+
 ## Local commands
 
 ```bash
-npm run dev        # vite dev server on http://localhost:5173
-npm run build      # tsc -b && vite build
-npm run preview    # serve the built bundle
-npm test           # vitest run
-npm run typecheck  # tsc --noEmit
+npm run dev               # vite dev server on http://localhost:5173
+npm run build             # tsc --noEmit && vite build
+npm run preview           # serve the built bundle
+npm test                  # vitest run — BOTH projects (dashboard + analytics-api)
+npm run typecheck         # tsc --noEmit (dashboard only)
+
+npm run dev:server        # tsx watch server/src/index.ts — API on :4002
+npm run build:server      # tsc -p server/tsconfig.json  → server/dist
+npm run start:server      # node server/dist/index.js
+npm run typecheck:server  # tsc -p server/tsconfig.json --noEmit
 ```
 
 ## Pointing it at the Analytics API
@@ -36,20 +55,21 @@ Two things about it are easy to get wrong:
 
 ## Running the full pipeline
 
-The three services are separate repositories, started independently, each in its own terminal.
+Three processes, started independently, each in its own terminal. Two of them are now in this
+repo.
 
 | Order | Service | Repo | Port | Depends on |
 | --- | --- | --- | --- | --- |
 | 1 | Telemetry Generator | `new-test1` | `4001` | — |
-| 2 | Analytics API | `new-test2` | `4002` | generator on `4001` |
+| 2 | Analytics API | `new-test3` (`server/`) | `4002` | generator on `4001` |
 | 3 | Dashboard | `new-test3` | `5173` | Analytics API on `4002` |
 
 ```bash
 # terminal 1 — new-test1
 npm run dev                       # serves http://localhost:4001/stream
 
-# terminal 2 — new-test2
-npm run dev                       # GENERATOR_URL defaults to http://localhost:4001/stream
+# terminal 2 — this repo
+npm run dev:server                # GENERATOR_URL defaults to http://localhost:4001/stream
 
 # terminal 3 — this repo
 npm run dev                       # then open http://localhost:5173
@@ -70,6 +90,8 @@ Three "not live" signals are distinct and can appear together:
 
 ### Contract note
 
-`src/types.ts` mirrors the Analytics API's domain types; it is not a shared package. The API owns
-those shapes — if a panel renders `—` or `undefined` where data is expected, compare that file
-against the API's `src/domain/types.ts` before changing anything here.
+`src/types.ts` mirrors the Analytics API's domain types; it is deliberately still **not** a shared
+module, even though the API now sits in `server/` of this same repo — the browser build and the
+node build have different module resolution, and coupling them would drag node types into the
+bundle. The API owns those shapes — if a panel renders `—` or `undefined` where data is expected,
+compare that file against `server/src/domain/types.ts` before changing anything here.

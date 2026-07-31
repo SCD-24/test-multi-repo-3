@@ -11,10 +11,19 @@ export default defineConfig({
     coverage: {
       provider: 'v8',
       reporter: ['text', 'json-summary'],
-      include: ['src/**/*.{ts,tsx}'],
-      // main.tsx only mounts React into the DOM, and *.test.* files are the tests
-      // themselves - neither carries behaviour worth a coverage signal.
-      exclude: ['src/main.tsx', 'src/**/*.test.{ts,tsx}', 'src/test-utils/**'],
+      // Coverage is configured once, at the workspace root: in a multi-project
+      // run vitest ignores each project's own coverage block, so the migrated
+      // Analytics API (server/) has to be named here or it reports nothing.
+      include: ['src/**/*.{ts,tsx}', 'server/src/**/*.ts'],
+      // main.tsx only mounts React into the DOM, server/src/index.ts is process
+      // wiring exercised by running the service, and *.test.* files are the
+      // tests themselves - none carries behaviour worth a coverage signal.
+      exclude: [
+        'src/main.tsx',
+        'src/**/*.test.{ts,tsx}',
+        'src/test-utils/**',
+        'server/src/index.ts',
+      ],
       thresholds: {
         lines: 80,
         functions: 80,

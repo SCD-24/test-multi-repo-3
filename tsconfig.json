@@ -19,6 +19,9 @@
     "noEmit": true,
     "types": ["vite/client", "vitest/globals", "@testing-library/jest-dom"]
   },
-  "include": ["src", "vite.config.ts", "vitest.config.ts", "test"],
-  "exclude": ["node_modules", "dist"]
+  "include": ["src", "vite.config.ts", "vitest.config.ts", "vitest.workspace.ts", "test"],
+  // server/ is the migrated Analytics API: node runtime, NodeNext resolution,
+  // its own tsconfig. Compiling it under the DOM config would fail on purpose-
+  // built .js-suffixed relative imports.
+  "exclude": ["node_modules", "dist", "server"]
 }
