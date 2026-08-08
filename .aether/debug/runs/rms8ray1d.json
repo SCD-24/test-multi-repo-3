@@ -1,0 +1,12 @@
+{
+  "id": "rms8ray1d",
+  "command": "grep -n \"app\\.\\(get\\|post\\|use\\)\" server/src/http/server.ts",
+  "exitCode": 0,
+  "stdout": "exit 0\n145:  app.use(corsMiddleware(deps.corsOrigin ?? CONFIG_DEFAULTS.CORS_ORIGIN));\n146:  app.get('/api/kpis', kpisRoute(deps));\n147:  app.get('/api/timeseries', timeseriesRoute(deps));\n148:  app.get('/api/devices', devicesRoute(deps));\n149:  app.get('/api/anomalies', anomaliesRoute(deps));\n150:  app.get('/api/stream', streamRoute(deps));\n151:  app.get('/healthz', healthRoute(deps, now(), now));\n152:  app.use((_req: Request, res: Response) => res.status(404).json({ error: 'not found' }));\n153:  app.use(errorHandler);",
+  "stderr": "",
+  "tests": [],
+  "stackFrames": [],
+  "probes": [],
+  "parseError": null,
+  "timestamp": "2026-07-31T09:45:05.233Z"
+}

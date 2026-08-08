@@ -1,0 +1,25 @@
+<!-- generated:start cap:overview-intro -->
+# Architecture Overview
+
+3 component(s) declared on the architecture canvas. Topology: [system-map.md](system-map.md).
+<!-- generated:end cap:overview-intro -->
+
+<!-- generated:start comp:analytics-api -->
+## Analytics API (`analytics-api`, BACKEND)
+
+Ingests Readings from the Telemetry Generator into an in-memory Ring Buffer holding the last 60 minutes (no persistence beyond this window). Computes live analytics — KPIs, time-series Buckets (10s/1m/5m: avg/min/max/p95/count by metric, optionally by device or site), Device Health (online<5s / stale<30s / offline), and Anomaly detection (readings beyond k standard deviations, default k=3, of a rolling per-device+metric window). Serves the Dashboard over REST plus an SSE live stream. Degrades gracefully: when the generator connection is down it keeps serving whatever the ring buffer holds and sets stale:true on all responses. Migrated from the new-test2 repo; its source now lives in this repo under server/ as a separate node process.
+
+**Tech:** Node.js, TypeScript, Express (REST + SSE), Vitest
+<!-- generated:end comp:analytics-api -->
+
+<!-- generated:start comp:custom-component -->
+## Custom Component (`custom-component`, CUSTOM)
+<!-- generated:end comp:custom-component -->
+
+<!-- generated:start comp:dashboard -->
+## Dashboard (`dashboard`, FRONTEND)
+
+Renders the live analytics for operators: KPI tiles, per-metric time-series charts, a device health grid (online/stale/offline across the 3 sites), and an anomaly feed. Stays live by subscribing to the Analytics API SSE stream and falling back to REST polling. Degrades gracefully: on SSE disconnect it shows its own "reconnecting" state (distinct from the backend's stale flag) and keeps displaying last-known data; when the backend reports stale:true it surfaces that the data is not fresh.
+
+**Tech:** ["React", "TypeScript", "Vite", "EventSource (SSE)", "Charting lib", "Jest"]
+<!-- generated:end comp:dashboard -->

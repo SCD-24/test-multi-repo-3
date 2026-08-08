@@ -1,0 +1,78 @@
+{
+  "id": "rms8pd8mw",
+  "command": "timeout 120 npx vitest run --coverage 2>&1 | tail -50",
+  "exitCode": 0,
+  "stdout": "exit 0\n\n RUN  v3.2.7 /mnt/projects/code/test/new-workspace-test/new-test2\n      Coverage enabled with v8\n\n ✓ test/ingest/sseParser.test.ts (12 tests) 9ms\n ✓ test/analytics/stats.test.ts (23 tests) 15ms\n ✓ test/domain/reading.test.ts (28 tests) 10ms\n ✓ test/analytics/kpis.test.ts (7 tests) 9ms\n ✓ test/analytics/deviceHealth.test.ts (19 tests) 11ms\n ✓ test/config.test.ts (25 tests) 21ms\n ✓ test/store/ringBuffer.test.ts (20 tests) 26ms\n ✓ test/analytics/buckets.test.ts (18 tests) 25ms\n ✓ test/analytics/anomalyDetector.test.ts (16 tests) 19ms\n ✓ test/analytics/snapshot.test.ts (11 tests) 23ms\n ✓ test/http/server.test.ts (41 tests) 333ms\n ✓ test/http/stream.test.ts (11 tests) 413ms\n ✓ test/ingest/generatorClient.test.ts (12 tests) 502ms\n\n Test Files  13 passed (13)\n      Tests  243 passed (243)\n   Start at  10:50:51\n   Duration  1.67s (transform 821ms, setup 0ms, collect 2.39s, tests 1.42s, environment 11ms, prepare 3.48s)\n\n % Coverage report from v8\n\n=============================== Coverage summary ===============================\nStatements   : 99.12% ( 906/914 )\nBranches     : 95.27% ( 383/402 )\nFunctions    : 98.3% ( 116/118 )\nLines        : 99.12% ( 906/914 )\n================================================================================",
+  "stderr": "",
+  "tests": [
+    {
+      "name": "test/ingest/sseParser.test.ts (12 tests) 9ms",
+      "status": "pass",
+      "message": ""
+    },
+    {
+      "name": "test/analytics/stats.test.ts (23 tests) 15ms",
+      "status": "pass",
+      "message": ""
+    },
+    {
+      "name": "test/domain/reading.test.ts (28 tests) 10ms",
+      "status": "pass",
+      "message": ""
+    },
+    {
+      "name": "test/analytics/kpis.test.ts (7 tests) 9ms",
+      "status": "pass",
+      "message": ""
+    },
+    {
+      "name": "test/analytics/deviceHealth.test.ts (19 tests) 11ms",
+      "status": "pass",
+      "message": ""
+    },
+    {
+      "name": "test/config.test.ts (25 tests) 21ms",
+      "status": "pass",
+      "message": ""
+    },
+    {
+      "name": "test/store/ringBuffer.test.ts (20 tests) 26ms",
+      "status": "pass",
+      "message": ""
+    },
+    {
+      "name": "test/analytics/buckets.test.ts (18 tests) 25ms",
+      "status": "pass",
+      "message": ""
+    },
+    {
+      "name": "test/analytics/anomalyDetector.test.ts (16 tests) 19ms",
+      "status": "pass",
+      "message": ""
+    },
+    {
+      "name": "test/analytics/snapshot.test.ts (11 tests) 23ms",
+      "status": "pass",
+      "message": ""
+    },
+    {
+      "name": "test/http/server.test.ts (41 tests) 333ms",
+      "status": "pass",
+      "message": ""
+    },
+    {
+      "name": "test/http/stream.test.ts (11 tests) 413ms",
+      "status": "pass",
+      "message": ""
+    },
+    {
+      "name": "test/ingest/generatorClient.test.ts (12 tests) 502ms",
+      "status": "pass",
+      "message": ""
+    }
+  ],
+  "stackFrames": [],
+  "probes": [],
+  "parseError": null,
+  "timestamp": "2026-07-31T08:50:53.048Z"
+}

@@ -1,0 +1,12 @@
+{
+  "id": "rms8papcf",
+  "command": "rm -rf /mnt/projects/code/test/new-workspace-test/new-test2/src /mnt/projects/code/test/new-workspace-test/new-test2/test && cp -r /mnt/projects/code/test/new-workspace-test/new-test3/server/src /mnt/projects/code/test/new-workspace-test/new-test2/src && cp -r /mnt/projects/code/test/new-workspace-test/new-test3/server/test /mnt/projects/code/test/new-workspace-test/new-test2/test && find /mnt/projects/code/test/new-workspace-test/new-test2/src /mnt/projects/code/test/new-workspace-test/new-test2/test -type f | sort | wc -l",
+  "exitCode": 0,
+  "stdout": "exit 0\n33",
+  "stderr": "",
+  "tests": [],
+  "stackFrames": [],
+  "probes": [],
+  "parseError": null,
+  "timestamp": "2026-07-31T08:48:54.735Z"
+}
