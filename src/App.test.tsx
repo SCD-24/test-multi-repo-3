@@ -52,8 +52,8 @@ describe('App', () => {
     await waitFor(() =>
       expect(screen.getByTestId('device-dev-hydrated-1')).toBeInTheDocument(),
     );
-    // One "waiting for data" per metric chart: no history is fetched on load.
-    expect(screen.getAllByText(/waiting for data/i)).toHaveLength(3);
+    // One "waiting for <metric> data" skeleton per metric chart: no history is fetched on load.
+    expect(screen.getAllByRole('status', { name: /^waiting for .+ data$/i })).toHaveLength(3);
   });
 
   it('updates the whole view from one live frame', async () => {
@@ -131,5 +131,96 @@ describe('App', () => {
     await waitFor(() => expect(screen.getByTestId('device-dev-hydrated-1')).toBeInTheDocument());
     unmount();
     expect(source.closed).toBe(true);
+  });
+});
+
+describe('App motion layer integration', () => {
+  let originalMatchMedia: typeof window.matchMedia | undefined;
+
+  beforeEach(() => {
+    FakeEventSource.reset();
+    originalMatchMedia = window.matchMedia;
+    window.matchMedia = vi.fn().mockImplementation(() => ({
+      matches: false,
+      addEventListener: vi.fn(),
+      removeEventListener: vi.fn(),
+    })) as unknown as typeof window.matchMedia;
+  });
+
+  afterEach(() => {
+    vi.useRealTimers();
+    if (originalMatchMedia === undefined) {
+      // @ts-expect-error - restoring jsdom's default absence of matchMedia
+      delete window.matchMedia;
+    } else {
+      window.matchMedia = originalMatchMedia;
+    }
+  });
+
+  it('reflects an exact live KPI value via data-value', async () => {
+    renderApp();
+    await waitFor(() => expect(screen.getByTestId('device-dev-hydrated-1')).toBeInTheDocument());
+
+    act(() =>
+      FakeEventSource.last().emitSnapshot(
+        makeSnapshot({ kpis: makeKpis({ activeDevices: 11, anomalyCount: 2 }) }),
+      ),
+    );
+
+    const tile = screen.getByTestId('kpi-active-devices');
+    const valueEl = tile.querySelector('.value');
+    expect(valueEl).toHaveAttribute('data-value', '11');
+  });
+
+  it('flags only a genuinely new anomaly row with data-enter, not one already seen', async () => {
+    renderApp();
+    await waitFor(() => expect(screen.getByTestId('device-dev-hydrated-1')).toBeInTheDocument());
+
+    // First frame to carry any anomaly: it is new relative to everything seen so far.
+    act(() =>
+      FakeEventSource.last().emitSnapshot(
+        makeSnapshot({ anomalies: [makeAnomaly({ reading: makeReading({ id: 'a-first' }) })] }),
+      ),
+    );
+    expect(screen.getByTestId('anomaly-a-first').getAttribute('data-enter')).toBe('true');
+
+    // Let the entrance flag clear (~120ms) before introducing the next frame.
+    await new Promise((resolve) => setTimeout(resolve, 200));
+    expect(screen.getByTestId('anomaly-a-first').getAttribute('data-enter')).not.toBe('true');
+
+    // Second frame: 'a-first' was already seen, 'a-second' is genuinely new.
+    act(() =>
+      FakeEventSource.last().emitSnapshot(
+        makeSnapshot({
+          anomalies: [
+            makeAnomaly({ reading: makeReading({ id: 'a-first' }) }),
+            makeAnomaly({ reading: makeReading({ id: 'a-second' }) }),
+          ],
+        }),
+      ),
+    );
+
+    expect(screen.getByTestId('anomaly-a-second').getAttribute('data-enter')).toBe('true');
+    expect(screen.getByTestId('anomaly-a-first').getAttribute('data-enter')).not.toBe('true');
+  });
+
+  it('shows the disconnected banner immediately and lets it linger while exiting on recovery', async () => {
+    renderApp();
+    await waitFor(() => expect(screen.getByTestId('device-dev-hydrated-1')).toBeInTheDocument());
+
+    act(() => FakeEventSource.last().fireError());
+
+    const banner = screen.getByTestId('banner-ui-disconnected');
+    expect(banner).toBeInTheDocument();
+    expect(['entering', 'entered']).toContain(banner.getAttribute('data-presence'));
+
+    act(() => FakeEventSource.last().emitSnapshot(makeSnapshot()));
+
+    expect(screen.getByTestId('banner-ui-disconnected')).toBeInTheDocument();
+    expect(screen.getByTestId('banner-ui-disconnected')).toHaveAttribute('data-presence', 'exiting');
+
+    await new Promise((resolve) => setTimeout(resolve, 250));
+
+    expect(screen.queryByTestId('banner-ui-disconnected')).not.toBeInTheDocument();
   });
 });

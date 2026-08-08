@@ -1,0 +1,18 @@
+{
+  "id": "rmskqnm1q",
+  "command": "npx vitest run src/components/KpiTiles.test.tsx 2>&1 | tail -70",
+  "exitCode": 0,
+  "stdout": "exit 0\n\n RUN  v2.1.9 /home/glenn/.aether-ide/worktrees/4633c2e2ab37bfd7/3726461c-0c9c-4c46-bb60-bae3c9eed73c\n\n ✓ src/components/KpiTiles.test.tsx (11 tests) 124ms\n\n Test Files  1 passed (1)\n      Tests  11 passed (11)\n   Start at  21:00:09\n   Duration  1.33s (transform 94ms, setup 98ms, collect 72ms, tests 124ms, environment 380ms, prepare 135ms)",
+  "stderr": "",
+  "tests": [
+    {
+      "name": "src/components/KpiTiles.test.tsx (11 tests) 124ms",
+      "status": "pass",
+      "message": ""
+    }
+  ],
+  "stackFrames": [],
+  "probes": [],
+  "parseError": null,
+  "timestamp": "2026-08-08T19:00:10.718Z"
+}

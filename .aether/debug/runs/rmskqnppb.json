@@ -1,0 +1,18 @@
+{
+  "id": "rmskqnppb",
+  "command": "npx vitest run src/components/StatusBanners.test.tsx 2>&1 | tail -80",
+  "exitCode": 0,
+  "stdout": "exit 0\n\n RUN  v2.1.9 /home/glenn/.aether-ide/worktrees/4633c2e2ab37bfd7/3726461c-0c9c-4c46-bb60-bae3c9eed73c\n\n ✓ src/components/StatusBanners.test.tsx (10 tests) 89ms\n\n Test Files  1 passed (1)\n      Tests  10 passed (10)\n   Start at  21:00:13\n   Duration  1.28s (transform 74ms, setup 121ms, collect 58ms, tests 89ms, environment 327ms, prepare 110ms)",
+  "stderr": "",
+  "tests": [
+    {
+      "name": "src/components/StatusBanners.test.tsx (10 tests) 89ms",
+      "status": "pass",
+      "message": ""
+    }
+  ],
+  "stackFrames": [],
+  "probes": [],
+  "parseError": null,
+  "timestamp": "2026-08-08T19:00:15.455Z"
+}

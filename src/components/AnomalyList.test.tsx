@@ -1,7 +1,26 @@
 import { render, screen, within } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it } from 'vitest';
 import { BASE_TS, makeAnomaly, makeReading } from '../test-utils/fixtures';
 import AnomalyList, { DEFAULT_ANOMALY_CAP, formatDetectedAt } from './AnomalyList';
+
+const originalMatchMedia = window.matchMedia;
+
+afterEach(() => {
+  window.matchMedia = originalMatchMedia;
+});
+
+function stubMotionAware() {
+  window.matchMedia = ((query: string) => ({
+    matches: false,
+    media: query,
+    onchange: null,
+    addEventListener: () => {},
+    removeEventListener: () => {},
+    addListener: () => {},
+    removeListener: () => {},
+    dispatchEvent: () => false,
+  })) as unknown as typeof window.matchMedia;
+}
 
 function anomalyAt(index: number, detectedTs: number) {
   return makeAnomaly({
@@ -59,6 +78,41 @@ describe('AnomalyList', () => {
     );
     render(<AnomalyList anomalies={anomalies} />);
     expect(screen.getAllByRole('listitem')).toHaveLength(DEFAULT_ANOMALY_CAP);
+  });
+
+  it('does not mark any row as entering on the very first render', () => {
+    stubMotionAware();
+    render(<AnomalyList anomalies={[anomalyAt(1, BASE_TS), anomalyAt(2, BASE_TS + 1_000)]} />);
+    for (const item of screen.getAllByRole('listitem')) {
+      expect(item).not.toHaveAttribute('data-enter');
+    }
+  });
+
+  it('marks only a newly appended row as entering on rerender', () => {
+    stubMotionAware();
+    const { rerender } = render(<AnomalyList anomalies={[anomalyAt(1, BASE_TS)]} />);
+    rerender(<AnomalyList anomalies={[anomalyAt(1, BASE_TS), anomalyAt(2, BASE_TS + 1_000)]} />);
+    expect(screen.getByTestId('anomaly-r-2')).toHaveAttribute('data-enter', 'true');
+    expect(screen.getByTestId('anomaly-r-1')).not.toHaveAttribute('data-enter');
+  });
+
+  it('renders the real empty state text when hasLoaded is true', () => {
+    render(<AnomalyList anomalies={[]} hasLoaded />);
+    expect(screen.queryByTestId('skeleton')).not.toBeInTheDocument();
+    expect(screen.getByText(/no anomalies detected/i)).toBeInTheDocument();
+  });
+
+  it('renders the skeleton loading state when hasLoaded is false', () => {
+    render(<AnomalyList anomalies={[]} hasLoaded={false} />);
+    expect(screen.getByTestId('skeleton')).toBeInTheDocument();
+  });
+
+  it('does not mark a new row as entering under reduced motion', () => {
+    const { rerender } = render(<AnomalyList anomalies={[anomalyAt(1, BASE_TS)]} />);
+    rerender(<AnomalyList anomalies={[anomalyAt(1, BASE_TS), anomalyAt(2, BASE_TS + 1_000)]} />);
+    const newRow = screen.getByTestId('anomaly-r-2');
+    expect(newRow).toBeInTheDocument();
+    expect(newRow).not.toHaveAttribute('data-enter');
   });
 });
 

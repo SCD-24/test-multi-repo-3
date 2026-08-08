@@ -5,7 +5,10 @@
  * so the numbers an operator quotes always match the API's own answer.
  */
 
+import { useEffect, useRef, useState } from 'react';
 import { METRICS, METRIC_LABELS, METRIC_UNITS, type Kpis, type Metric, type MetricStats } from '../types';
+import { useTweenedNumber } from '../hooks/useTweenedNumber';
+import Skeleton from './Skeleton';
 
 export interface KpiTilesProps {
   kpis: Kpis | null;
@@ -16,12 +19,41 @@ export function formatValue(value: number | undefined): string {
   return value === undefined || Number.isNaN(value) ? '—' : value.toFixed(1);
 }
 
+/**
+ * Flags `true` for one `--motion-base` window whenever `value` changes from a
+ * previous, non-initial value. Never flags true on first mount.
+ */
+function useChangeFlash(value: string): boolean {
+  const prevRef = useRef(value);
+  const [changed, setChanged] = useState(false);
+
+  useEffect(() => {
+    if (prevRef.current === value) {
+      return;
+    }
+    prevRef.current = value;
+    setChanged(true);
+    const timer = setTimeout(() => setChanged(false), 200);
+    return () => clearTimeout(timer);
+  }, [value]);
+
+  return changed;
+}
+
+function changedAttr(changed: boolean): { 'data-changed'?: string } {
+  return changed ? { 'data-changed': 'true' } : {};
+}
+
 function MetricTile({ metric, stats }: { metric: Metric; stats: MetricStats | undefined }) {
+  const exact = formatValue(stats?.avg);
+  const tweened = useTweenedNumber(stats?.avg ?? NaN);
+  const changed = useChangeFlash(exact);
+
   return (
-    <div className="kpi-tile" data-testid={`kpi-${metric}`}>
+    <div className="kpi-tile" data-testid={`kpi-${metric}`} {...changedAttr(changed)}>
       <h3>{METRIC_LABELS[metric]}</h3>
-      <div className="value">
-        {formatValue(stats?.avg)} {METRIC_UNITS[metric]}
+      <div className="value" data-value={exact}>
+        {formatValue(tweened)} {METRIC_UNITS[metric]}
       </div>
       <dl>
         <dt>min</dt>
@@ -33,6 +65,21 @@ function MetricTile({ metric, stats }: { metric: Metric; stats: MetricStats | un
         <dt>count</dt>
         <dd>{stats?.count ?? 0}</dd>
       </dl>
+    </div>
+  );
+}
+
+function CountTile({ testId, title, value }: { testId: string; title: string; value: number }) {
+  const exact = String(value);
+  const tweened = useTweenedNumber(value);
+  const changed = useChangeFlash(exact);
+
+  return (
+    <div className="kpi-tile" data-testid={testId} {...changedAttr(changed)}>
+      <h3>{title}</h3>
+      <div className="value" data-value={exact}>
+        {Math.round(tweened)}
+      </div>
     </div>
   );
 }
@@ -53,7 +100,7 @@ export default function KpiTiles({ kpis }: KpiTilesProps) {
     return (
       <section className="panel" aria-label="Fleet KPIs">
         <h2>Fleet KPIs</h2>
-        <p className="empty">Waiting for first frame…</p>
+        <Skeleton variant="tile" count={METRICS.length + 2} label="Waiting for first frame" />
       </section>
     );
   }
@@ -67,14 +114,8 @@ export default function KpiTiles({ kpis }: KpiTilesProps) {
         {METRICS.map((metric) => (
           <MetricTile key={metric} metric={metric} stats={statsByMetric.get(metric)} />
         ))}
-        <div className="kpi-tile" data-testid="kpi-active-devices">
-          <h3>Active Devices</h3>
-          <div className="value">{kpis.activeDevices}</div>
-        </div>
-        <div className="kpi-tile" data-testid="kpi-anomalies">
-          <h3>Anomalies</h3>
-          <div className="value">{kpis.anomalyCount}</div>
-        </div>
+        <CountTile testId="kpi-active-devices" title="Active Devices" value={kpis.activeDevices} />
+        <CountTile testId="kpi-anomalies" title="Anomalies" value={kpis.anomalyCount} />
       </div>
     </section>
   );
