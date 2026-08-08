@@ -82,6 +82,7 @@ export default function App({ streamOptions, hydrateFn = hydrate, chartWidth }: 
   }, [snapshot]);
 
   const view = useMemo(() => toViewModel(snapshot, hydration), [snapshot, hydration]);
+  const hasLoaded = snapshot !== null || hydration !== null;
 
   return (
     <main className="app">
@@ -114,7 +115,7 @@ export default function App({ streamOptions, hydrateFn = hydrate, chartWidth }: 
       </div>
 
       <DeviceHealthGrid devices={view.devices} />
-      <AnomalyList anomalies={view.anomalies} />
+      <AnomalyList anomalies={view.anomalies} hasLoaded={hasLoaded} />
     </main>
   );
 }

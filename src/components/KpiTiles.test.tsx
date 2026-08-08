@@ -10,6 +10,13 @@ describe('KpiTiles', () => {
     expect(screen.queryByTestId('kpi-temperature')).not.toBeInTheDocument();
   });
 
+  it('shows the Skeleton placeholder while kpis is null', () => {
+    render(<KpiTiles kpis={null} />);
+    expect(screen.getByRole('status', { name: /waiting for first frame/i })).toBeInTheDocument();
+    expect(screen.getAllByTestId('skeleton').length).toBeGreaterThan(0);
+    expect(screen.queryByTestId('kpi-temperature')).not.toBeInTheDocument();
+  });
+
   it('renders a tile per metric with avg, min, max, p95 and count', () => {
     render(<KpiTiles kpis={makeKpis()} />);
 
@@ -62,6 +69,33 @@ describe('KpiTiles', () => {
 
     const headings = screen.getAllByRole('heading', { level: 3 }).map((h) => h.textContent);
     expect(headings.slice(0, 3)).toEqual(['Temperature', 'Humidity', 'Power Draw']);
+  });
+
+  it('carries the exact API value in data-value regardless of the tweened display', () => {
+    const kpis = makeKpis({ byMetric: [makeMetricSummary('temperature', { avg: 22 })] });
+    render(<KpiTiles kpis={kpis} />);
+
+    const tile = screen.getByTestId('kpi-temperature');
+    const value = tile.querySelector('.value');
+    expect(value).not.toBeNull();
+    expect(value).toHaveAttribute('data-value', formatValue(22));
+  });
+
+  it('does not mark a tile as changed on first paint', () => {
+    render(<KpiTiles kpis={makeKpis()} />);
+    const tile = screen.getByTestId('kpi-temperature');
+    expect(tile.getAttribute('data-changed')).toBeNull();
+  });
+
+  it('marks a tile as changed after a rerender with a different value', () => {
+    const kpis = makeKpis({ byMetric: [makeMetricSummary('temperature', { avg: 22 })] });
+    const { rerender } = render(<KpiTiles kpis={kpis} />);
+    expect(screen.getByTestId('kpi-temperature').getAttribute('data-changed')).toBeNull();
+
+    const nextKpis = makeKpis({ byMetric: [makeMetricSummary('temperature', { avg: 30 })] });
+    rerender(<KpiTiles kpis={nextKpis} />);
+
+    expect(screen.getByTestId('kpi-temperature')).toHaveAttribute('data-changed', 'true');
   });
 });
 

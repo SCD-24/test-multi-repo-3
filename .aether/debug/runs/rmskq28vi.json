@@ -1,0 +1,12 @@
+{
+  "id": "rmskq28vi",
+  "command": "npm run build 2>&1 | tail -60",
+  "exitCode": 0,
+  "stdout": "exit 0\n\n> dashboard@1.0.0 build\n> tsc --noEmit && vite build\n\nsh: line 1: tsc: command not found",
+  "stderr": "",
+  "tests": [],
+  "stackFrames": [],
+  "probes": [],
+  "parseError": null,
+  "timestamp": "2026-08-08T18:43:33.870Z"
+}
