@@ -1,0 +1,12 @@
+{
+  "id": "rmskq3bo1",
+  "command": "git diff -- src/styles.css | tail -60",
+  "exitCode": 0,
+  "stdout": "exit 0\n+}\n+\n .empty {\n   color: var(--muted);\n   font-style: italic;\n }\n+\n+@keyframes shimmer {\n+  0% {\n+    background-position: -200% 0;\n+  }\n+  100% {\n+    background-position: 200% 0;\n+  }\n+}\n+\n+.skeleton,\n+.skeleton-line,\n+.skeleton-tile,\n+.skeleton-chart {\n+  background: linear-gradient(90deg, var(--panel) 25%, var(--line) 50%, var(--panel) 75%);\n+  background-size: 200% 100%;\n+  animation: shimmer var(--motion-slow) linear infinite;\n+  border-radius: 6px;\n+}\n+\n+.skeleton-line {\n+  height: 14px;\n+}\n+\n+.skeleton-tile {\n+  min-height: 64px;\n+}\n+\n+.skeleton-chart {\n+  min-height: 220px;\n+}\n+\n+@media (prefers-reduced-motion: reduce) {\n+  :root {\n+    --motion-fast: 1ms;\n+    --motion-base: 1ms;\n+    --motion-slow: 1ms;\n+  }\n+\n+  .kpi-tile .value,\n+  .kpi-tile[data-changed='true'] .value,\n+  .banner[data-presence='entering'],\n+  .banner[data-presence='entered'],\n+  .banner[data-presence='exiting'],\n+  .anomaly-list li[data-enter='true'],\n+  .device-card[data-status-changed='true'],\n+  .skeleton,\n+  .skeleton-line,\n+  .skeleton-tile,\n+  .skeleton-chart {\n+    animation: none !important;\n+    transition: none !important;\n+  }\n+}",
+  "stderr": "",
+  "tests": [],
+  "stackFrames": [],
+  "probes": [],
+  "parseError": null,
+  "timestamp": "2026-08-08T18:44:24.145Z"
+}

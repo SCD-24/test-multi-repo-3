@@ -1,5 +1,5 @@
-import { render, screen, within } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
+import { act, render, screen, within } from '@testing-library/react';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { BASE_TS, makeDevice } from '../test-utils/fixtures';
 import DeviceHealthGrid, { formatAge } from './DeviceHealthGrid';
 
@@ -52,17 +52,76 @@ describe('DeviceHealthGrid', () => {
     ).toBeInTheDocument();
   });
 
-  it('counts the fleet in the heading and handles an empty fleet', () => {
+  it('counts the fleet in the heading and shows a skeleton for an empty fleet', () => {
     const { rerender } = render(<DeviceHealthGrid devices={fleet} now={BASE_TS} />);
     expect(screen.getByText('Device Health (3)')).toBeInTheDocument();
 
     rerender(<DeviceHealthGrid devices={[]} now={BASE_TS} />);
-    expect(screen.getByText(/no devices reported yet/i)).toBeInTheDocument();
+    expect(screen.getByRole('status', { name: /waiting for device health/i })).toBeInTheDocument();
   });
 
   it('defaults "now" to the current clock', () => {
     render(<DeviceHealthGrid devices={[makeDevice({ lastSeenTs: Date.now() })]} />);
     expect(screen.getByText('0s ago')).toBeInTheDocument();
+  });
+
+  describe('status-change pulse (motion enabled)', () => {
+    const originalMatchMedia = window.matchMedia;
+
+    beforeEach(() => {
+      window.matchMedia = vi.fn().mockReturnValue({
+        matches: false,
+        addEventListener: vi.fn(),
+        removeEventListener: vi.fn(),
+      });
+    });
+
+    afterEach(() => {
+      if (originalMatchMedia === undefined) {
+        // @ts-expect-error - restoring the jsdom-default absence of matchMedia
+        delete window.matchMedia;
+      } else {
+        window.matchMedia = originalMatchMedia;
+      }
+    });
+
+    it('flags data-status-changed when a device transitions status', () => {
+      const { rerender } = render(<DeviceHealthGrid devices={fleet} now={BASE_TS} />);
+      expect(screen.getByTestId('device-dev-north-1')).not.toHaveAttribute('data-status-changed');
+
+      const updated = fleet.map((device) =>
+        device.deviceId === 'dev-north-1' ? { ...device, status: 'offline' as const } : device,
+      );
+      act(() => {
+        rerender(<DeviceHealthGrid devices={updated} now={BASE_TS} />);
+      });
+
+      expect(screen.getByTestId('device-dev-north-1')).toHaveAttribute('data-status-changed', 'true');
+    });
+
+    it('never pulses on first paint', () => {
+      render(<DeviceHealthGrid devices={fleet} now={BASE_TS} />);
+      expect(screen.getByTestId('device-dev-north-1')).not.toHaveAttribute('data-status-changed');
+      expect(screen.getByTestId('device-dev-central-1')).not.toHaveAttribute('data-status-changed');
+      expect(screen.getByTestId('device-dev-south-1')).not.toHaveAttribute('data-status-changed');
+    });
+
+    it('never pulses a newly-appearing device, nor falsely flags unrelated existing devices', () => {
+      const { rerender } = render(<DeviceHealthGrid devices={fleet} now={BASE_TS} />);
+
+      const withNewDevice = [
+        ...fleet,
+        makeDevice({ deviceId: 'dev-north-2', siteId: 'site-north', status: 'online' }),
+      ];
+      act(() => {
+        rerender(<DeviceHealthGrid devices={withNewDevice} now={BASE_TS} />);
+      });
+
+      expect(screen.getByTestId('device-dev-north-2')).not.toHaveAttribute('data-status-changed');
+      expect(screen.getByTestId('device-dev-north-1')).not.toHaveAttribute('data-status-changed');
+      expect(screen.getByTestId('device-dev-central-1')).not.toHaveAttribute('data-status-changed');
+      expect(screen.getByTestId('device-dev-south-1')).not.toHaveAttribute('data-status-changed');
+    });
   });
 });
 

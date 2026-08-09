@@ -1,0 +1,12 @@
+{
+  "id": "rmskr39ds",
+  "command": "git diff --stat",
+  "exitCode": 0,
+  "stdout": "exit 0\n .aether/debug/runs/rms8papcf.json        |  12 ---\n .aether/debug/runs/rms8pdxia.json        |  12 ---\n .aether/debug/runs/rms8ra7pn.json        |  12 ---\n .aether/debug/runs/rms8ray1d.json        |  12 ---\n .aether/debug/runs/rmsg15rkr.json        |  12 ---\n .aether/debug/runs/rmsg15rn9.json        |  12 ---\n src/App.test.tsx                         |  95 ++++++++++++++++++++++-\n src/App.tsx                              |   3 +-\n src/components/AnomalyList.test.tsx      |  56 +++++++++++++-\n src/components/AnomalyList.tsx           |  75 ++++++++++++++----\n src/components/DeviceHealthGrid.test.tsx |  67 +++++++++++++++-\n src/components/DeviceHealthGrid.tsx      |  45 +++++++++--\n src/components/KpiTiles.test.tsx         |  34 ++++++++\n src/components/KpiTiles.tsx              |  72 ++++++++++++-----\n src/components/MetricChart.test.tsx      |  14 +++-\n src/components/MetricChart.tsx           |  26 ++++++-\n src/components/StatusBanners.test.tsx    |  93 +++++++++++++++++++++-\n src/components/StatusBanners.tsx         |  35 +++++----\n src/styles.css                           | 129 +++++++++++++++++++++++++++++++\n 19 files changed, 671 insertions(+), 145 deletions(-)",
+  "stderr": "",
+  "tests": [],
+  "stackFrames": [],
+  "probes": [],
+  "parseError": null,
+  "timestamp": "2026-08-08T19:12:20.800Z"
+}

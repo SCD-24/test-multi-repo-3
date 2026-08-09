@@ -1,0 +1,99 @@
+{
+  "id": "rmskqyyi1",
+  "command": "timeout 60 npx vitest run src/App.test.tsx 2>&1 | tail -100",
+  "exitCode": 0,
+  "stdout": "exit 0\n\nThis ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act\n    at CountTile (/home/glenn/.aether-ide/worktrees/4633c2e2ab37bfd7/3726461c-0c9c-4c46-bb60-bae3c9eed73c/src/components/KpiTiles.tsx:103:22)\n    at div\n    at section\n    at KpiTiles (/home/glenn/.aether-ide/worktrees/4633c2e2ab37bfd7/3726461c-0c9c-4c46-bb60-bae3c9eed73c/src/components/KpiTiles.tsx:127:21)\n    at main\n    at App (/home/glenn/.aether-ide/worktrees/4633c2e2ab37bfd7/3726461c-0c9c-4c46-bb60-bae3c9eed73c/src/App.tsx:51:16)\n\nstderr | src/App.test.tsx > App motion layer integration > shows the disconnected banner immediately and lets it linger while exiting on recovery\nWarning: An update to CountTile inside a test was not wrapped in act(...).\n\nWhen testing, code that causes React state updates should be wrapped into act(...):\n\nact(() => {\n  /* fire events that update state */\n});\n/* assert on the output */\n\nThis ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act\n    at CountTile (/home/glenn/.aether-ide/worktrees/4633c2e2ab37bfd7/3726461c-0c9c-4c46-bb60-bae3c9eed73c/src/components/KpiTiles.tsx:103:22)\n    at div\n    at section\n    at KpiTiles (/home/glenn/.aether-ide/worktrees/4633c2e2ab37bfd7/3726461c-0c9c-4c46-bb60-bae3c9eed73c/src/components/KpiTiles.tsx:127:21)\n    at main\n    at App (/home/glenn/.aether-ide/worktrees/4633c2e2ab37bfd7/3726461c-0c9c-4c46-bb60-bae3c9eed73c/src/App.tsx:51:16)\nWarning: An update to CountTile inside a test was not wrapped in act(...).\n\nWhen testing, code that causes React state updates should be wrapped into act(...):\n\nact(() => {\n  /* fire events that update state */\n});\n/* assert on the output */\n\nThis ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act\n    at CountTile (/home/glenn/.aether-ide/worktrees/4633c2e2ab37bfd7/3726461c-0c9c-4c46-bb60-bae3c9eed73c/src/components/KpiTiles.tsx:103:22)\n    at div\n    at section\n    at KpiTiles (/home/glenn/.aether-ide/worktrees/4633c2e2ab37bfd7/3726461c-0c9c-4c46-bb60-bae3c9eed73c/src/components/KpiTiles.tsx:127:21)\n    at main\n    at App (/home/glenn/.aether-ide/worktrees/4633c2e2ab37bfd7/3726461c-0c9c-4c46-bb60-bae3c9eed73c/src/App.tsx:51:16)\n\nstderr | src/App.test.tsx > App motion layer integration > shows the disconnected banner immediately and lets it linger while exiting on recovery\nWarning: An update to CountTile inside a test was not wrapped in act(...).\n\nWhen testing, code that causes React state updates should be wrapped into act(...):\n\nact(() => {\n  /* fire events that update state */\n});\n/* assert on the output */\n\nThis ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act\n    at CountTile (/home/glenn/.aether-ide/worktrees/4633c2e2ab37bfd7/3726461c-0c9c-4c46-bb60-bae3c9eed73c/src/components/KpiTiles.tsx:103:22)\n    at div\n    at section\n    at KpiTiles (/home/glenn/.aether-ide/worktrees/4633c2e2ab37bfd7/3726461c-0c9c-4c46-bb60-bae3c9eed73c/src/components/KpiTiles.tsx:127:21)\n    at main\n    at App (/home/glenn/.aether-ide/worktrees/4633c2e2ab37bfd7/3726461c-0c9c-4c46-bb60-bae3c9eed73c/src/App.tsx:51:16)\nWarning: An update to CountTile inside a test was not wrapped in act(...).\n\nWhen testing, code that causes React state updates should be wrapped into act(...):\n\nact(() => {\n  /* fire events that update state */\n});\n/* assert on the output */\n\nThis ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act\n    at CountTile (/home/glenn/.aether-ide/worktrees/4633c2e2ab37bfd7/3726461c-0c9c-4c46-bb60-bae3c9eed73c/src/components/KpiTiles.tsx:103:22)\n    at div\n    at section\n    at KpiTiles (/home/glenn/.aether-ide/worktrees/4633c2e2ab37bfd7/3726461c-0c9c-4c46-bb60-bae3c9eed73c/src/components/KpiTiles.tsx:127:21)\n    at main\n    at App (/home/glenn/.aether-ide/worktrees/4633c2e2ab37bfd7/3726461c-0c9c-4c46-bb60-bae3c9eed73c/src/App.tsx:51:16)\n\n ❯ src/App.test.tsx (10 tests | 1 failed) 908ms\n   × App motion layer integration > flags only a genuinely new anomaly row with data-enter, not one already seen 253ms\n     → expected 'true' not to be 'true' // Object.is equality\n\n⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯\n\n FAIL  src/App.test.tsx > App motion layer integration > flags only a genuinely new anomaly row with data-enter, not one already seen\nAssertionError: expected 'true' not to be 'true' // Object.is equality\n ❯ src/App.test.tsx:189:82\n    187|     // Let the entrance flag clear (~120ms) before introducing the nex…\n    188|     await new Promise((resolve) => setTimeout(resolve, 200));\n    189|     expect(screen.getByTestId('anomaly-a-first').getAttribute('data-en…\n       |                                                                                  ^\n    190| \n    191|     // Second frame: 'a-first' was already seen, 'a-second' is genuine…\n\n⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯\n\n Test Files  1 failed (1)\n      Tests  1 failed | 9 passed (10)\n   Start at  21:08:57\n   Duration  2.24s (transform 130ms, setup 105ms, collect 296ms, tests 908ms, environment 321ms, prepare 98ms)",
+  "stderr": "",
+  "tests": [
+    {
+      "name": "App motion layer integration > flags only a genuinely new anomaly row with data-enter, not one already seen 253ms",
+      "status": "fail",
+      "message": ""
+    },
+    {
+      "name": "src/App.test.tsx > App motion layer integration > flags only a genuinely new anomaly row with data-enter, not one already seen",
+      "status": "fail",
+      "message": ""
+    }
+  ],
+  "stackFrames": [
+    {
+      "fn": "CountTile",
+      "file": "/home/glenn/.aether-ide/worktrees/4633c2e2ab37bfd7/3726461c-0c9c-4c46-bb60-bae3c9eed73c/src/components/KpiTiles.tsx",
+      "line": 103
+    },
+    {
+      "fn": "KpiTiles",
+      "file": "/home/glenn/.aether-ide/worktrees/4633c2e2ab37bfd7/3726461c-0c9c-4c46-bb60-bae3c9eed73c/src/components/KpiTiles.tsx",
+      "line": 127
+    },
+    {
+      "fn": "App",
+      "file": "/home/glenn/.aether-ide/worktrees/4633c2e2ab37bfd7/3726461c-0c9c-4c46-bb60-bae3c9eed73c/src/App.tsx",
+      "line": 51
+    },
+    {
+      "fn": "CountTile",
+      "file": "/home/glenn/.aether-ide/worktrees/4633c2e2ab37bfd7/3726461c-0c9c-4c46-bb60-bae3c9eed73c/src/components/KpiTiles.tsx",
+      "line": 103
+    },
+    {
+      "fn": "KpiTiles",
+      "file": "/home/glenn/.aether-ide/worktrees/4633c2e2ab37bfd7/3726461c-0c9c-4c46-bb60-bae3c9eed73c/src/components/KpiTiles.tsx",
+      "line": 127
+    },
+    {
+      "fn": "App",
+      "file": "/home/glenn/.aether-ide/worktrees/4633c2e2ab37bfd7/3726461c-0c9c-4c46-bb60-bae3c9eed73c/src/App.tsx",
+      "line": 51
+    },
+    {
+      "fn": "CountTile",
+      "file": "/home/glenn/.aether-ide/worktrees/4633c2e2ab37bfd7/3726461c-0c9c-4c46-bb60-bae3c9eed73c/src/components/KpiTiles.tsx",
+      "line": 103
+    },
+    {
+      "fn": "KpiTiles",
+      "file": "/home/glenn/.aether-ide/worktrees/4633c2e2ab37bfd7/3726461c-0c9c-4c46-bb60-bae3c9eed73c/src/components/KpiTiles.tsx",
+      "line": 127
+    },
+    {
+      "fn": "App",
+      "file": "/home/glenn/.aether-ide/worktrees/4633c2e2ab37bfd7/3726461c-0c9c-4c46-bb60-bae3c9eed73c/src/App.tsx",
+      "line": 51
+    },
+    {
+      "fn": "CountTile",
+      "file": "/home/glenn/.aether-ide/worktrees/4633c2e2ab37bfd7/3726461c-0c9c-4c46-bb60-bae3c9eed73c/src/components/KpiTiles.tsx",
+      "line": 103
+    },
+    {
+      "fn": "KpiTiles",
+      "file": "/home/glenn/.aether-ide/worktrees/4633c2e2ab37bfd7/3726461c-0c9c-4c46-bb60-bae3c9eed73c/src/components/KpiTiles.tsx",
+      "line": 127
+    },
+    {
+      "fn": "App",
+      "file": "/home/glenn/.aether-ide/worktrees/4633c2e2ab37bfd7/3726461c-0c9c-4c46-bb60-bae3c9eed73c/src/App.tsx",
+      "line": 51
+    },
+    {
+      "fn": "CountTile",
+      "file": "/home/glenn/.aether-ide/worktrees/4633c2e2ab37bfd7/3726461c-0c9c-4c46-bb60-bae3c9eed73c/src/components/KpiTiles.tsx",
+      "line": 103
+    },
+    {
+      "fn": "KpiTiles",
+      "file": "/home/glenn/.aether-ide/worktrees/4633c2e2ab37bfd7/3726461c-0c9c-4c46-bb60-bae3c9eed73c/src/components/KpiTiles.tsx",
+      "line": 127
+    },
+    {
+      "fn": "App",
+      "file": "/home/glenn/.aether-ide/worktrees/4633c2e2ab37bfd7/3726461c-0c9c-4c46-bb60-bae3c9eed73c/src/App.tsx",
+      "line": 51
+    }
+  ],
+  "probes": [],
+  "parseError": null,
+  "timestamp": "2026-08-08T19:09:00.074Z"
+}

@@ -9,9 +9,11 @@
  *
  * They are independently triggered and can both be true at once (we dropped the
  * link while the API was already stale), so they render as separate banners
- * rather than one combined status line.
+ * rather than one combined status line. Each banner also animates in/out
+ * independently via its own `usePresence` call, so one banner exiting can
+ * never suppress or hold open the other.
  */
-
+import { usePresence } from '../hooks/usePresence';
 import type { ConnectionState } from '../types';
 
 export interface StatusBannersProps {
@@ -23,20 +25,30 @@ export interface StatusBannersProps {
 
 export default function StatusBanners({ stale, connectionState }: StatusBannersProps) {
   const disconnected = connectionState === 'disconnected';
-  if (!stale && !disconnected) return null;
+
+  const staleP = usePresence(stale);
+  const disconnectedP = usePresence(disconnected);
+
+  if (!staleP.mounted && !disconnectedP.mounted) return null;
 
   return (
     <div className="banners">
-      {stale && (
-        <div className="banner banner-api-stale" role="status" data-testid="banner-api-stale">
+      {staleP.mounted && (
+        <div
+          className="banner banner-api-stale"
+          role="status"
+          data-testid="banner-api-stale"
+          data-presence={staleP.state}
+        >
           Analytics API has lost the telemetry generator — data may be behind.
         </div>
       )}
-      {disconnected && (
+      {disconnectedP.mounted && (
         <div
           className="banner banner-ui-disconnected"
           role="alert"
           data-testid="banner-ui-disconnected"
+          data-presence={disconnectedP.state}
         >
           Disconnected from the Analytics API — reconnecting…
         </div>

@@ -1,3 +1,11 @@
+/*
+ * This file is the single owner of all motion/animation timing for the
+ * dashboard. Every transition/animation duration and easing curve used
+ * anywhere in the app must be defined here via the --motion-* custom
+ * properties (or the keyframes/rules below). No other file should
+ * hardcode transition or animation durations.
+ */
+
 :root {
   --dark-bg: #0f1319;
   --dark-panel: #171d26;
@@ -26,6 +34,13 @@
   --light-banner-stale-text: #6b4e05;
   --light-banner-offline-bg: #fdebeb;
   --light-banner-offline-text: #8f1f1f;
+
+  /* Motion timings are theme-independent: they live with the raw tokens, not
+     in the per-theme colour mappings below. */
+  --motion-fast: 120ms;
+  --motion-base: 200ms;
+  --motion-slow: 320ms;
+  --motion-ease: cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 :root, :root[data-theme='dark'] {
@@ -136,6 +151,22 @@ body {
 .kpi-tile .value {
   font-size: 22px;
   font-weight: 600;
+  transition: color var(--motion-fast) var(--motion-ease);
+}
+
+@keyframes kpi-flash {
+  from {
+    color: var(--online);
+    background-color: rgba(53, 196, 106, 0.25);
+  }
+  to {
+    color: var(--text);
+    background-color: transparent;
+  }
+}
+
+.kpi-tile[data-changed='true'] .value {
+  animation: kpi-flash var(--motion-base) var(--motion-ease);
 }
 
 .charts {
@@ -156,6 +187,19 @@ body {
   padding: 8px 10px;
 }
 
+@keyframes cell-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.35);
+  }
+  100% {
+    box-shadow: 0 0 0 6px rgba(255, 255, 255, 0);
+  }
+}
+
+.device-card[data-status-changed='true'] {
+  animation: cell-pulse var(--motion-base) var(--motion-ease);
+}
+
 .status-online {
   color: var(--online);
 }
@@ -172,6 +216,25 @@ body {
   border-radius: 6px;
   padding: 8px 12px;
   font-weight: 600;
+}
+
+.banner[data-presence='entering'] {
+  opacity: 0;
+  transform: translateY(-4px);
+}
+
+.banner[data-presence='entered'] {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity var(--motion-base) var(--motion-ease),
+    transform var(--motion-base) var(--motion-ease);
+}
+
+.banner[data-presence='exiting'] {
+  opacity: 0;
+  transform: translateY(-4px);
+  transition: opacity var(--motion-base) var(--motion-ease),
+    transform var(--motion-base) var(--motion-ease);
 }
 
 .banner-api-stale {
@@ -200,9 +263,78 @@ body {
   padding-bottom: 6px;
 }
 
+@keyframes row-in {
+  from {
+    opacity: 0;
+    transform: translateX(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.anomaly-list li[data-enter='true'] {
+  animation: row-in var(--motion-fast) var(--motion-ease);
+}
+
 .empty {
   color: var(--muted);
   font-style: italic;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.skeleton,
+.skeleton-line,
+.skeleton-tile,
+.skeleton-chart {
+  background: linear-gradient(90deg, var(--panel) 25%, var(--line) 50%, var(--panel) 75%);
+  background-size: 200% 100%;
+  animation: shimmer var(--motion-slow) linear infinite;
+  border-radius: 6px;
+}
+
+.skeleton-line {
+  height: 14px;
+}
+
+.skeleton-tile {
+  min-height: 64px;
+}
+
+.skeleton-chart {
+  min-height: 220px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-fast: 1ms;
+    --motion-base: 1ms;
+    --motion-slow: 1ms;
+  }
+
+  .kpi-tile .value,
+  .kpi-tile[data-changed='true'] .value,
+  .banner[data-presence='entering'],
+  .banner[data-presence='entered'],
+  .banner[data-presence='exiting'],
+  .anomaly-list li[data-enter='true'],
+  .device-card[data-status-changed='true'],
+  .skeleton,
+  .skeleton-line,
+  .skeleton-tile,
+  .skeleton-chart {
+    animation: none !important;
+    transition: none !important;
+  }
 }
 
 .theme-toggle {

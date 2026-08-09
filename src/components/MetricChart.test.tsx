@@ -18,7 +18,7 @@ function points(count: number): SeriesPoint[] {
 describe('MetricChart', () => {
   it('shows the waiting state while the series is still empty', () => {
     render(<MetricChart metric="temperature" points={[]} width={400} />);
-    expect(screen.getByText(/waiting for data/i)).toBeInTheDocument();
+    expect(screen.getByRole('status', { name: /waiting for temperature data/i })).toBeInTheDocument();
     expect(screen.queryByTestId('chart-temperature')).not.toBeInTheDocument();
   });
 
@@ -57,6 +57,18 @@ describe('MetricChart', () => {
     rerender(<MetricChart metric="power_draw" points={points(5)} width={400} />);
     expect(container.querySelectorAll('.recharts-line-dot')).toHaveLength(5);
     expect(screen.getByTestId('chart-power_draw')).toHaveAttribute('data-points', '5');
+  });
+
+  it('renders all dots synchronously with no animation delay on the fixed-width deterministic path', () => {
+    // width is set, so isAnimationActive is forced false regardless of reduced-motion
+    // preference: all dots/line must be present immediately after render, with no
+    // fake-timer advance or act() wait needed. This is also a direct proof that
+    // animation is off for the deterministic test path.
+    const { container } = render(
+      <MetricChart metric="temperature" points={points(4)} width={400} height={200} />,
+    );
+    expect(container.querySelectorAll('.recharts-line-dot')).toHaveLength(4);
+    expect(container.querySelector('.recharts-line-curve')).not.toBeNull();
   });
 });
 
