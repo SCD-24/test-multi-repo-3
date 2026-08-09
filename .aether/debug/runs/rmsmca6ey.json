@@ -1,0 +1,12 @@
+{
+  "id": "rmsmca6ey",
+  "command": "echo \"=== count of unstaged deletions ===\"; git status --short | grep -c '^ D' ; echo \"=== ANY non-debug-run change in working tree? ===\"; git status --short | grep -v '\\.aether/debug/runs/' ; echo \"(nothing above = only debug-run records affected)\"; echo; echo \"=== confirm merge commit content is clean of these ===\"; git show --stat --oneline 0afcf2a | head -5; echo; echo \"=== does the commit tree still contain those files? ===\"; git ls-tree -r HEAD --name-only | grep -c '.aether/debug/runs/'",
+  "exitCode": 0,
+  "stdout": "exit 0\n=== count of unstaged deletions ===\n42\n=== ANY non-debug-run change in working tree? ===\n(nothing above = only debug-run records affected)\n\n=== confirm merge commit content is clean of these ===\n0afcf2a Merge remote-tracking branch 'origin/main' into light-dark-theme\n\n .aether/debug/runs/rmskq28vi.json        |  12 ++\n .aether/debug/runs/rmskq2c3y.json        |  12 ++\n .aether/debug/runs/rmskq2dpj.json        |  12 ++\n\n=== does the commit tree still contain those files? ===\n77",
+  "stderr": "",
+  "tests": [],
+  "stackFrames": [],
+  "probes": [],
+  "parseError": null,
+  "timestamp": "2026-08-09T21:53:21.658Z"
+}

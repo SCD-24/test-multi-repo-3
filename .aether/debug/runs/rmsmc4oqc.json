@@ -1,0 +1,12 @@
+{
+  "id": "rmsmc4oqc",
+  "command": "sed -n '1,75p' src/styles.css",
+  "exitCode": 0,
+  "stdout": "exit 0\n/*\n * This file is the single owner of all motion/animation timing for the\n * dashboard. Every transition/animation duration and easing curve used\n * anywhere in the app must be defined here via the --motion-* custom\n * properties (or the keyframes/rules below). No other file should\n * hardcode transition or animation durations.\n */\n\n:root {\n<<<<<<< HEAD\n  --dark-bg: #0f1319;\n  --dark-panel: #171d26;\n  --dark-line: #232c38;\n  --dark-text: #e6edf3;\n  --dark-muted: #93a1b1;\n  --dark-online: #35c46a;\n  --dark-stale: #e0b341;\n  --dark-offline: #e05c5c;\n  --dark-accent: #4aa3ff;\n  --dark-banner-stale-bg: #4a3a10;\n  --dark-banner-stale-text: #f3d488;\n  --dark-banner-offline-bg: #4a1616;\n  --dark-banner-offline-text: #f0a5a5;\n\n  --light-bg: #f5f7fa;\n  --light-panel: #ffffff;\n  --light-line: #d8dee6;\n  --light-text: #16202b;\n  --light-muted: #5a6b7c;\n  --light-online: #197f43;\n  --light-stale: #8a6300;\n  --light-offline: #b02a2a;\n  --light-accent: #1d6fd0;\n  --light-banner-stale-bg: #fdf3d6;\n  --light-banner-stale-text: #6b4e05;\n  --light-banner-offline-bg: #fdebeb;\n  --light-banner-offline-text: #8f1f1f;\n}\n\n:root, :root[data-theme='dark'] {\n  --bg: var(--dark-bg);\n  --panel: var(--dark-panel);\n  --line: var(--dark-line);\n  --text: var(--dark-text);\n  --muted: var(--dark-muted);\n  --online: var(--dark-online);\n  --stale: var(--dark-stale);\n  --offline: var(--dark-offline);\n  --banner-stale-bg: var(--dark-banner-stale-bg);\n  --banner-stale-text: var(--dark-banner-stale-text);\n  --banner-offline-bg: var(--dark-banner-offline-bg);\n  --banner-offline-text: var(--dark-banner-offline-text);\n  --chart-grid: var(--dark-line);\n  --chart-axis: var(--dark-muted);\n  --chart-line: var(--dark-accent);\n=======\n  --bg: #0f1319;\n  --panel: #171d26;\n  --line: #232c38;\n  --text: #e6edf3;\n  --muted: #93a1b1;\n  --online: #35c46a;\n  --stale: #e0b341;\n  --offline: #e05c5c;\n  --motion-fast: 120ms;\n  --motion-base: 200ms;\n  --motion-slow: 320ms;\n  --motion-ease: cubic-bezier(0.4, 0, 0.2, 1);\n>>>>>>> origin/main\n  color-scheme: dark;\n}\n\n@media (prefers-color-scheme: light) {\n  :root:not([data-theme]) {\n    --bg: var(--light-bg);",
+  "stderr": "",
+  "tests": [],
+  "stackFrames": [],
+  "probes": [],
+  "parseError": null,
+  "timestamp": "2026-08-09T21:49:05.460Z"
+}

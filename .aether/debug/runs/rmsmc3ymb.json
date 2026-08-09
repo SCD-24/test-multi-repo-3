@@ -1,0 +1,12 @@
+{
+  "id": "rmsmc3ymb",
+  "command": "git config user.name; git config user.email; echo \"--- MERGE ---\"; git merge origin/main --no-edit 2>&1 | tail -40; echo \"=== exit: $? ===\"; echo \"--- CONFLICTED FILES ---\"; git diff --name-only --diff-filter=U",
+  "exitCode": 0,
+  "stdout": "exit 0\nGlenn\n8988140+SCD-24@users.noreply.github.com\n--- MERGE ---\nAuto-merging src/App.test.tsx\nCONFLICT (content): Merge conflict in src/App.test.tsx\nAuto-merging src/App.tsx\nAuto-merging src/components/MetricChart.test.tsx\nAuto-merging src/components/MetricChart.tsx\nCONFLICT (content): Merge conflict in src/components/MetricChart.tsx\nAuto-merging src/styles.css\nCONFLICT (content): Merge conflict in src/styles.css\nAutomatic merge failed; fix conflicts and then commit the result.\n=== exit: 0 ===\n--- CONFLICTED FILES ---\nsrc/App.test.tsx\nsrc/components/MetricChart.tsx\nsrc/styles.css",
+  "stderr": "",
+  "tests": [],
+  "stackFrames": [],
+  "probes": [],
+  "parseError": null,
+  "timestamp": "2026-08-09T21:48:31.619Z"
+}

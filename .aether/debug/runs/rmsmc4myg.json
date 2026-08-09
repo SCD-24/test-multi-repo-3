@@ -1,0 +1,12 @@
+{
+  "id": "rmsmc4myg",
+  "command": "grep -n '^<<<<<<<\\|^=======\\|^>>>>>>>' src/styles.css; echo \"--- total lines:\"; wc -l src/styles.css",
+  "exitCode": 0,
+  "stdout": "exit 0\n10:<<<<<<< HEAD\n56:=======\n69:>>>>>>> origin/main\n294:<<<<<<< HEAD\n303:=======\n356:>>>>>>> origin/main\n--- total lines:\n357 src/styles.css",
+  "stderr": "",
+  "tests": [],
+  "stackFrames": [],
+  "probes": [],
+  "parseError": null,
+  "timestamp": "2026-08-09T21:49:03.160Z"
+}

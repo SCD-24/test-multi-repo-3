@@ -1,0 +1,49 @@
+{
+  "id": "rmsmc82d4",
+  "command": "timeout 300 npm test 2>&1 | tail -40; echo \"=== test exit: ${PIPESTATUS[0]} ===\"",
+  "exitCode": 0,
+  "stdout": "exit 0\nWarning: An update to CountTile inside a test was not wrapped in act(...).\n\nWhen testing, code that causes React state updates should be wrapped into act(...):\n\nact(() => {\n  /* fire events that update state */\n});\n/* assert on the output */\n\nThis ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act\n    at CountTile (/home/glenn/.aether-ide/worktrees/4633c2e2ab37bfd7/e06184ec-e930-4686-ad83-49473c046449/src/components/KpiTiles.tsx:103:22)\n    at div\n    at section\n    at KpiTiles (/home/glenn/.aether-ide/worktrees/4633c2e2ab37bfd7/e06184ec-e930-4686-ad83-49473c046449/src/components/KpiTiles.tsx:127:21)\n    at main\n    at App (/home/glenn/.aether-ide/worktrees/4633c2e2ab37bfd7/e06184ec-e930-4686-ad83-49473c046449/src/App.tsx:55:16)\nWarning: An update to CountTile inside a test was not wrapped in act(...).\n\nWhen testing, code that causes React state updates should be wrapped into act(...):\n\nact(() => {\n  /* fire events that update state */\n});\n/* assert on the output */\n\nThis ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act\n    at CountTile (/home/glenn/.aether-ide/worktrees/4633c2e2ab37bfd7/e06184ec-e930-4686-ad83-49473c046449/src/components/KpiTiles.tsx:103:22)\n    at div\n    at section\n    at KpiTiles (/home/glenn/.aether-ide/worktrees/4633c2e2ab37bfd7/e06184ec-e930-4686-ad83-49473c046449/src/components/KpiTiles.tsx:127:21)\n    at main\n    at App (/home/glenn/.aether-ide/worktrees/4633c2e2ab37bfd7/e06184ec-e930-4686-ad83-49473c046449/src/App.tsx:55:16)\n\n ✓ src/App.test.tsx (13 tests) 1405ms\n\n Test Files  31 passed (31)\n      Tests  390 passed (390)\n   Start at  23:51:39\n   Duration  3.22s (transform 1.36s, setup 3.84s, collect 3.48s, tests 4.45s, environment 10.08s, prepare 3.57s)\n\n=== test exit: 0 ===",
+  "stderr": "",
+  "tests": [
+    {
+      "name": "src/App.test.tsx (13 tests) 1405ms",
+      "status": "pass",
+      "message": ""
+    }
+  ],
+  "stackFrames": [
+    {
+      "fn": "CountTile",
+      "file": "/home/glenn/.aether-ide/worktrees/4633c2e2ab37bfd7/e06184ec-e930-4686-ad83-49473c046449/src/components/KpiTiles.tsx",
+      "line": 103
+    },
+    {
+      "fn": "KpiTiles",
+      "file": "/home/glenn/.aether-ide/worktrees/4633c2e2ab37bfd7/e06184ec-e930-4686-ad83-49473c046449/src/components/KpiTiles.tsx",
+      "line": 127
+    },
+    {
+      "fn": "App",
+      "file": "/home/glenn/.aether-ide/worktrees/4633c2e2ab37bfd7/e06184ec-e930-4686-ad83-49473c046449/src/App.tsx",
+      "line": 55
+    },
+    {
+      "fn": "CountTile",
+      "file": "/home/glenn/.aether-ide/worktrees/4633c2e2ab37bfd7/e06184ec-e930-4686-ad83-49473c046449/src/components/KpiTiles.tsx",
+      "line": 103
+    },
+    {
+      "fn": "KpiTiles",
+      "file": "/home/glenn/.aether-ide/worktrees/4633c2e2ab37bfd7/e06184ec-e930-4686-ad83-49473c046449/src/components/KpiTiles.tsx",
+      "line": 127
+    },
+    {
+      "fn": "App",
+      "file": "/home/glenn/.aether-ide/worktrees/4633c2e2ab37bfd7/e06184ec-e930-4686-ad83-49473c046449/src/App.tsx",
+      "line": 55
+    }
+  ],
+  "probes": [],
+  "parseError": null,
+  "timestamp": "2026-08-09T21:51:43.096Z"
+}

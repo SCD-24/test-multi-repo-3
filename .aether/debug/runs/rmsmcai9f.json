@@ -1,0 +1,12 @@
+{
+  "id": "rmsmcai9f",
+  "command": "echo \"########## PUSH (no force) ##########\"; git push origin light-dark-theme 2>&1 | tail -15; echo \"=== push exit: ${PIPESTATUS[0]} ===\"; echo; echo \"########## VERIFY REMOTE ##########\"; git fetch origin 2>&1 | tail -3; echo \"local  HEAD: $(git rev-parse HEAD)\"; echo \"remote HEAD: $(git rev-parse origin/light-dark-theme)\"; git status --short --branch | head -2; echo; echo \"--- remote branch history (proves nothing was rewritten: 1e85ad9 still an ancestor) ---\"; git log --oneline --graph -5 origin/light-dark-theme; echo \"1e85ad9 still reachable from remote? -> $(git merge-base --is-ancestor 1e85ad9 origin/light-dark-theme && echo YES || echo NO)\"; echo; echo \"########## RESTORE STASH ##########\"; git stash pop 2>&1 | tail -10; echo \"=== pop exit: ${PIPESTATUS[0]} ===\"; echo \"--- useTheme files restored? ---\"; git status --short -- src/hooks/; echo \"--- stash list (should be empty) ---\"; git stash list",
+  "exitCode": 0,
+  "stdout": "exit 0\n########## PUSH (no force) ##########\nTo https://github.com/SCD-24/test-multi-repo-3.git\n   1e85ad9..0afcf2a  light-dark-theme -> light-dark-theme\n=== push exit: 0 ===\n\n########## VERIFY REMOTE ##########\nlocal  HEAD: 0afcf2af9d580a122afafd81f04aa39313bdddb9\nremote HEAD: 0afcf2af9d580a122afafd81f04aa39313bdddb9\n## light-dark-theme...origin/light-dark-theme\n D .aether/debug/runs/rms8papcf.json\n\n--- remote branch history (proves nothing was rewritten: 1e85ad9 still an ancestor) ---\n*   0afcf2a Merge remote-tracking branch 'origin/main' into light-dark-theme\n|\\  \n| * ca45d85 dashboard-motion (#1)\n* | 1e85ad9 light-dark-theme\n* | a2cd8b8 csxa\n|/  \n* 4cb392d test repo to repo component move\n1e85ad9 still reachable from remote? -> YES\n\n########## RESTORE STASH ##########\n\t.aether/debug/runs/rmsmc7k95.json\n\t.aether/debug/runs/rmsmc7p0b.json\n\t.aether/debug/runs/rmsmc7xoo.json\n\t.aether/debug/runs/rmsmc82d4.json\n\t.aether/debug/runs/rmsmc8u5o.json\n\t.aether/debug/runs/rmsmc9fm6.json\n\t.aether/debug/runs/rmsmca6ey.json\n\nno changes added to commit (use \"git add\" and/or \"git commit -a\")\nDropped refs/stash@{0} (a4e4f268702846a3ceafa720a512f8138563401b)\n=== pop exit: 0 ===\n--- useTheme files restored? ---\n M src/hooks/useTheme.test.ts\n M src/hooks/useTheme.ts\n--- stash list (should be empty) ---",
+  "stderr": "",
+  "tests": [],
+  "stackFrames": [],
+  "probes": [],
+  "parseError": null,
+  "timestamp": "2026-08-09T21:53:37.011Z"
+}

@@ -1,0 +1,12 @@
+{
+  "id": "rmsmc9fm6",
+  "command": "git commit --no-edit 2>&1 | tail -10; echo \"=== commit exit: ${PIPESTATUS[0]} ===\"; echo \"--- resulting merge commit ---\"; git log --oneline --graph -6; echo \"--- parents (must be 2) ---\"; git log -1 --pretty='%H %P'; echo \"--- status ---\"; git status --short --branch | head -5",
+  "exitCode": 0,
+  "stdout": "exit 0\n[light-dark-theme 0afcf2a] Merge remote-tracking branch 'origin/main' into light-dark-theme\n=== commit exit: 0 ===\n--- resulting merge commit ---\n*   0afcf2a Merge remote-tracking branch 'origin/main' into light-dark-theme\n|\\  \n| * ca45d85 dashboard-motion (#1)\n* | 1e85ad9 light-dark-theme\n* | a2cd8b8 csxa\n|/  \n* 4cb392d test repo to repo component move\n* 21730e8 3wq24\n--- parents (must be 2) ---\n0afcf2af9d580a122afafd81f04aa39313bdddb9 1e85ad98bc8f57bc30a24355239dcaaaab0d1a07 ca45d858619a1e5c4c6e60172f045f7cfbf98414\n--- status ---\n## light-dark-theme...origin/light-dark-theme [ahead 2]\n D .aether/debug/runs/rms8papcf.json\n D .aether/debug/runs/rms8pczh6.json\n D .aether/debug/runs/rms8pd44z.json\n D .aether/debug/runs/rms8pd8mw.json",
+  "stderr": "",
+  "tests": [],
+  "stackFrames": [],
+  "probes": [],
+  "parseError": null,
+  "timestamp": "2026-08-09T21:52:46.926Z"
+}
