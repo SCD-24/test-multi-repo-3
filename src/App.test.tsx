@@ -1,4 +1,4 @@
-import { act, render, screen, waitFor, within } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import App from './App';
 import type { HydrationResult } from './api/client';
@@ -12,6 +12,7 @@ import {
   makeReading,
   makeSnapshot,
 } from './test-utils/fixtures';
+import { stubMatchMedia } from './test-utils/matchMedia';
 
 const streamOptions = {
   url: 'http://api.test/api/stream',
@@ -131,5 +132,51 @@ describe('App', () => {
     await waitFor(() => expect(screen.getByTestId('device-dev-hydrated-1')).toBeInTheDocument());
     unmount();
     expect(source.closed).toBe(true);
+  });
+});
+
+describe('App theming', () => {
+  let restoreMatchMedia: (() => void) | null = null;
+
+  beforeEach(() => {
+    FakeEventSource.reset();
+  });
+
+  afterEach(() => {
+    vi.useRealTimers();
+    restoreMatchMedia?.();
+    restoreMatchMedia = null;
+    document.documentElement.removeAttribute('data-theme');
+    window.localStorage.removeItem('dashboard.theme');
+  });
+
+  it('resolves the OS light preference on first paint and offers the dark theme', async () => {
+    restoreMatchMedia = stubMatchMedia({ prefersLight: true });
+    renderApp();
+    await waitFor(() => expect(screen.getByTestId('device-dev-hydrated-1')).toBeInTheDocument());
+
+    expect(document.documentElement.dataset.theme).toBe('light');
+    expect(screen.getByTestId('theme-toggle')).toHaveAccessibleName(/dark/i);
+  });
+
+  it('switches to dark on click and persists the choice', async () => {
+    restoreMatchMedia = stubMatchMedia({ prefersLight: true });
+    renderApp();
+    await waitFor(() => expect(screen.getByTestId('device-dev-hydrated-1')).toBeInTheDocument());
+
+    act(() => fireEvent.click(screen.getByTestId('theme-toggle')));
+
+    expect(document.documentElement.dataset.theme).toBe('dark');
+    expect(screen.getByTestId('theme-toggle')).toHaveAttribute('aria-pressed', 'true');
+    expect(window.localStorage.getItem('dashboard.theme')).toBe('dark');
+  });
+
+  it('a stored choice wins over the OS preference', async () => {
+    window.localStorage.setItem('dashboard.theme', 'light');
+    restoreMatchMedia = stubMatchMedia({ prefersLight: false });
+    renderApp();
+    await waitFor(() => expect(screen.getByTestId('device-dev-hydrated-1')).toBeInTheDocument());
+
+    expect(document.documentElement.dataset.theme).toBe('light');
   });
 });

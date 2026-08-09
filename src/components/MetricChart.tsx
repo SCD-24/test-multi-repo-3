@@ -5,6 +5,9 @@
  * page legitimately has nothing to draw. That is shown as an explicit "waiting
  * for data" state rather than an empty axis, which would read as "the fleet is
  * reporting zero".
+ *
+ * Stroke colours are CSS custom properties, not hex literals, so the chart
+ * follows the document's light/dark theme without React ever re-rendering it.
  */
 
 import {
@@ -39,11 +42,11 @@ export function formatWindowStart(windowStart: number): string {
 function ChartBody({ metric, points, width, height = 200 }: MetricChartProps) {
   const chart = (
     <LineChart data={points} {...(width === undefined ? {} : { width })} height={height}>
-      <CartesianGrid strokeDasharray="3 3" stroke="#232c38" />
-      <XAxis dataKey="windowStart" tickFormatter={formatWindowStart} stroke="#93a1b1" />
-      <YAxis stroke="#93a1b1" unit={METRIC_UNITS[metric]} />
+      <CartesianGrid strokeDasharray="3 3" stroke="var(--chart-grid)" />
+      <XAxis dataKey="windowStart" tickFormatter={formatWindowStart} stroke="var(--chart-axis)" />
+      <YAxis stroke="var(--chart-axis)" unit={METRIC_UNITS[metric]} />
       <Tooltip labelFormatter={(label: number) => formatWindowStart(label)} />
-      <Line type="monotone" dataKey="avg" stroke="#4aa3ff" dot isAnimationActive={false} />
+      <Line type="monotone" dataKey="avg" stroke="var(--chart-line)" dot isAnimationActive={false} />
     </LineChart>
   );
   if (width !== undefined) return chart;

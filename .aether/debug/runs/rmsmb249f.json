@@ -1,0 +1,12 @@
+{
+  "id": "rmsmb249f",
+  "command": "cd /mnt/projects/code/test/new-workspace-test/test-multi-repo-3 && ls node_modules >/dev/null 2>&1 && echo present || echo absent; cat package.json | head -30",
+  "exitCode": 0,
+  "stdout": "exit 0\npresent\n{\n  \"name\": \"dashboard\",\n  \"private\": true,\n  \"version\": \"1.0.0\",\n  \"type\": \"module\",\n  \"description\": \"Operator dashboard rendering live IoT telemetry analytics, and the Analytics API that serves it.\",\n  \"engines\": {\n    \"node\": \">=20\"\n  },\n  \"scripts\": {\n    \"dev\": \"vite\",\n    \"build\": \"tsc --noEmit && vite build\",\n    \"preview\": \"vite preview\",\n    \"test\": \"vitest run\",\n    \"test:coverage\": \"vitest run --coverage\",\n    \"typecheck\": \"tsc --noEmit\",\n    \"dev:server\": \"tsx watch server/src/index.ts\",\n    \"build:server\": \"tsc -p server/tsconfig.json\",\n    \"start:server\": \"node server/dist/index.js\",\n    \"typecheck:server\": \"tsc -p server/tsconfig.json --noEmit\"\n  },\n  \"dependencies\": {\n    \"express\": \"^4.21.2\",\n    \"react\": \"^18.3.1\",\n    \"react-dom\": \"^18.3.1\",\n    \"recharts\": \"^2.12.7\"\n  },\n  \"devDependencies\": {\n    \"@testing-library/jest-dom\": \"^6.5.0\",\n    \"@testing-library/react\": \"^16.0.1\",",
+  "stderr": "",
+  "tests": [],
+  "stackFrames": [],
+  "probes": [],
+  "parseError": null,
+  "timestamp": "2026-08-09T21:19:06.003Z"
+}

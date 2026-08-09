@@ -1,0 +1,18 @@
+{
+  "id": "rmsmbgz1k",
+  "command": "npx vitest run src/App.test.tsx 2>&1 | tail -60",
+  "exitCode": 0,
+  "stdout": "exit 0\n\n RUN  v2.1.9 /home/glenn/.aether-ide/worktrees/4633c2e2ab37bfd7/e06184ec-e930-4686-ad83-49473c046449\n\n ✓ src/App.test.tsx (10 tests) 304ms\n\n Test Files  1 passed (1)\n      Tests  10 passed (10)\n   Start at  23:30:37\n   Duration  1.54s (transform 111ms, setup 95ms, collect 285ms, tests 304ms, environment 299ms, prepare 95ms)",
+  "stderr": "",
+  "tests": [
+    {
+      "name": "src/App.test.tsx (10 tests) 304ms",
+      "status": "pass",
+      "message": ""
+    }
+  ],
+  "stackFrames": [],
+  "probes": [],
+  "parseError": null,
+  "timestamp": "2026-08-09T21:30:39.080Z"
+}

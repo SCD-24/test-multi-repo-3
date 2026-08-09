@@ -1,13 +1,90 @@
 :root {
-  --bg: #0f1319;
-  --panel: #171d26;
-  --line: #232c38;
-  --text: #e6edf3;
-  --muted: #93a1b1;
-  --online: #35c46a;
-  --stale: #e0b341;
-  --offline: #e05c5c;
+  --dark-bg: #0f1319;
+  --dark-panel: #171d26;
+  --dark-line: #232c38;
+  --dark-text: #e6edf3;
+  --dark-muted: #93a1b1;
+  --dark-online: #35c46a;
+  --dark-stale: #e0b341;
+  --dark-offline: #e05c5c;
+  --dark-accent: #4aa3ff;
+  --dark-banner-stale-bg: #4a3a10;
+  --dark-banner-stale-text: #f3d488;
+  --dark-banner-offline-bg: #4a1616;
+  --dark-banner-offline-text: #f0a5a5;
+
+  --light-bg: #f5f7fa;
+  --light-panel: #ffffff;
+  --light-line: #d8dee6;
+  --light-text: #16202b;
+  --light-muted: #5a6b7c;
+  --light-online: #197f43;
+  --light-stale: #8a6300;
+  --light-offline: #b02a2a;
+  --light-accent: #1d6fd0;
+  --light-banner-stale-bg: #fdf3d6;
+  --light-banner-stale-text: #6b4e05;
+  --light-banner-offline-bg: #fdebeb;
+  --light-banner-offline-text: #8f1f1f;
+}
+
+:root, :root[data-theme='dark'] {
+  --bg: var(--dark-bg);
+  --panel: var(--dark-panel);
+  --line: var(--dark-line);
+  --text: var(--dark-text);
+  --muted: var(--dark-muted);
+  --online: var(--dark-online);
+  --stale: var(--dark-stale);
+  --offline: var(--dark-offline);
+  --banner-stale-bg: var(--dark-banner-stale-bg);
+  --banner-stale-text: var(--dark-banner-stale-text);
+  --banner-offline-bg: var(--dark-banner-offline-bg);
+  --banner-offline-text: var(--dark-banner-offline-text);
+  --chart-grid: var(--dark-line);
+  --chart-axis: var(--dark-muted);
+  --chart-line: var(--dark-accent);
   color-scheme: dark;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) {
+    --bg: var(--light-bg);
+    --panel: var(--light-panel);
+    --line: var(--light-line);
+    --text: var(--light-text);
+    --muted: var(--light-muted);
+    --online: var(--light-online);
+    --stale: var(--light-stale);
+    --offline: var(--light-offline);
+    --banner-stale-bg: var(--light-banner-stale-bg);
+    --banner-stale-text: var(--light-banner-stale-text);
+    --banner-offline-bg: var(--light-banner-offline-bg);
+    --banner-offline-text: var(--light-banner-offline-text);
+    --chart-grid: var(--light-line);
+    --chart-axis: var(--light-muted);
+    --chart-line: var(--light-accent);
+    color-scheme: light;
+  }
+}
+
+:root[data-theme='light'] {
+  --bg: var(--light-bg);
+  --panel: var(--light-panel);
+  --line: var(--light-line);
+  --text: var(--light-text);
+  --muted: var(--light-muted);
+  --online: var(--light-online);
+  --stale: var(--light-stale);
+  --offline: var(--light-offline);
+  --banner-stale-bg: var(--light-banner-stale-bg);
+  --banner-stale-text: var(--light-banner-stale-text);
+  --banner-offline-bg: var(--light-banner-offline-bg);
+  --banner-offline-text: var(--light-banner-offline-text);
+  --chart-grid: var(--light-line);
+  --chart-axis: var(--light-muted);
+  --chart-line: var(--light-accent);
+  color-scheme: light;
 }
 
 * {
@@ -98,15 +175,15 @@ body {
 }
 
 .banner-api-stale {
-  background: #4a3a10;
+  background: var(--banner-stale-bg);
   border: 1px solid var(--stale);
-  color: #f3d488;
+  color: var(--banner-stale-text);
 }
 
 .banner-ui-disconnected {
-  background: #4a1616;
+  background: var(--banner-offline-bg);
   border: 1px solid var(--offline);
-  color: #f0a5a5;
+  color: var(--banner-offline-text);
 }
 
 .anomaly-list {
@@ -126,4 +203,14 @@ body {
 .empty {
   color: var(--muted);
   font-style: italic;
+}
+
+.theme-toggle {
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  color: var(--text);
+  padding: 4px 10px;
+  cursor: pointer;
+  font: inherit;
 }
