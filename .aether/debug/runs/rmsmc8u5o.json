@@ -1,0 +1,23 @@
+{
+  "id": "rmsmc8u5o",
+  "command": "timeout 300 npm run build 2>&1 | tail -20; echo \"=== build exit: ${PIPESTATUS[0]} ===\"",
+  "exitCode": 0,
+  "stdout": "exit 0\n\n> dashboard@1.0.0 build\n> tsc --noEmit && vite build\n\nvite v5.4.21 building for production...\ntransforming...\n✓ 847 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   0.41 kB │ gzip:   0.28 kB\ndist/assets/index-HREWDMSu.css    6.07 kB │ gzip:   1.64 kB\ndist/assets/index--Wd5qvk7.js   540.32 kB │ gzip: 156.52 kB\n\n(!) Some chunks are larger than 500 kB after minification. Consider:\n- Using dynamic import() to code-split the application\n- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks\n- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.\n✓ built in 1.70s\n=== build exit: 0 ===",
+  "stderr": "",
+  "tests": [
+    {
+      "name": "847 modules transformed.",
+      "status": "pass",
+      "message": ""
+    },
+    {
+      "name": "built in 1.70s",
+      "status": "pass",
+      "message": ""
+    }
+  ],
+  "stackFrames": [],
+  "probes": [],
+  "parseError": null,
+  "timestamp": "2026-08-09T21:52:19.116Z"
+}

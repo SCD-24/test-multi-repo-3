@@ -1,0 +1,12 @@
+{
+  "id": "rmsmc65jg",
+  "command": "echo \"=== 118-138 (before conflict) ===\"; sed -n '118,138p' src/App.test.tsx; echo \"=== 156-161 (between the two hunks) ===\"; sed -n '156,161p' src/App.test.tsx; echo \"=== 270-end (after) ===\"; sed -n '270,300p' src/App.test.tsx; echo \"=== total ===\"; wc -l src/App.test.tsx",
+  "exitCode": 0,
+  "stdout": "exit 0\n=== 118-138 (before conflict) ===\n    act(() => FakeEventSource.last().fireError());\n\n    expect(screen.getByTestId('banner-ui-disconnected')).toBeInTheDocument();\n    expect(screen.getByTestId('connection-state')).toHaveTextContent('disconnected');\n  });\n\n  it('surfaces a failed hydration instead of showing an empty dashboard silently', async () => {\n    renderApp({ hydrateFn: async () => Promise.reject(new Error('network down')) });\n    await waitFor(() => expect(screen.getByTestId('hydration-error')).toBeInTheDocument());\n  });\n\n  it('closes the stream on unmount', async () => {\n    const { unmount } = renderApp();\n    const source = FakeEventSource.last();\n    await waitFor(() => expect(screen.getByTestId('device-dev-hydrated-1')).toBeInTheDocument());\n    unmount();\n    expect(source.closed).toBe(true);\n  });\n});\n\n<<<<<<< HEAD\n=== 156-161 (between the two hunks) ===\n>>>>>>> origin/main\n  });\n\n  afterEach(() => {\n    vi.useRealTimers();\n<<<<<<< HEAD\n=== 270-end (after) ===\n>>>>>>> origin/main\n  });\n});\n=== total ===\n272 src/App.test.tsx",
+  "stderr": "",
+  "tests": [],
+  "stackFrames": [],
+  "probes": [],
+  "parseError": null,
+  "timestamp": "2026-08-09T21:50:13.900Z"
+}

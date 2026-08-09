@@ -1,0 +1,12 @@
+{
+  "id": "rmsmc5bnr",
+  "command": "grep -n '^<<<<<<<\\|^=======\\|^>>>>>>>' src/styles.css; echo \"===\"; sed -n '285,365p' src/styles.css",
+  "exitCode": 0,
+  "stdout": "exit 0\n286:<<<<<<< HEAD\n295:=======\n348:>>>>>>> origin/main\n===\n\n<<<<<<< HEAD\n.theme-toggle {\n  background: transparent;\n  border: 1px solid var(--line);\n  border-radius: 6px;\n  color: var(--text);\n  padding: 4px 10px;\n  cursor: pointer;\n  font: inherit;\n=======\n@keyframes shimmer {\n  0% {\n    background-position: -200% 0;\n  }\n  100% {\n    background-position: 200% 0;\n  }\n}\n\n.skeleton,\n.skeleton-line,\n.skeleton-tile,\n.skeleton-chart {\n  background: linear-gradient(90deg, var(--panel) 25%, var(--line) 50%, var(--panel) 75%);\n  background-size: 200% 100%;\n  animation: shimmer var(--motion-slow) linear infinite;\n  border-radius: 6px;\n}\n\n.skeleton-line {\n  height: 14px;\n}\n\n.skeleton-tile {\n  min-height: 64px;\n}\n\n.skeleton-chart {\n  min-height: 220px;\n}\n\n@media (prefers-reduced-motion: reduce) {\n  :root {\n    --motion-fast: 1ms;\n    --motion-base: 1ms;\n    --motion-slow: 1ms;\n  }\n\n  .kpi-tile .value,\n  .kpi-tile[data-changed='true'] .value,\n  .banner[data-presence='entering'],\n  .banner[data-presence='entered'],\n  .banner[data-presence='exiting'],\n  .anomaly-list li[data-enter='true'],\n  .device-card[data-status-changed='true'],\n  .skeleton,\n  .skeleton-line,\n  .skeleton-tile,\n  .skeleton-chart {\n    animation: none !important;\n    transition: none !important;\n  }\n>>>>>>> origin/main\n}",
+  "stderr": "",
+  "tests": [],
+  "stackFrames": [],
+  "probes": [],
+  "parseError": null,
+  "timestamp": "2026-08-09T21:49:35.175Z"
+}

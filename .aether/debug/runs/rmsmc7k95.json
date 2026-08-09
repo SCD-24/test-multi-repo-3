@@ -1,0 +1,12 @@
+{
+  "id": "rmsmc7k95",
+  "command": "echo \"=== any remaining conflict markers anywhere? ===\"; grep -rn '^<<<<<<<\\|^=======$\\|^>>>>>>>' src/ docs/ *.md 2>/dev/null; echo \"(none above = clean)\"; echo; echo \"=== unmerged paths ===\"; git diff --name-only --diff-filter=U; echo \"(none above = all resolved)\"; echo; echo \"=== App.test.tsx imports ===\"; sed -n '1,20p' src/App.test.tsx; echo; echo \"=== describe blocks ===\"; grep -n \"^describe\\|^});\" src/App.test.tsx",
+  "exitCode": 0,
+  "stdout": "exit 0\n=== any remaining conflict markers anywhere? ===\n(none above = clean)\n\n=== unmerged paths ===\nsrc/App.test.tsx\nsrc/components/MetricChart.tsx\nsrc/styles.css\n(none above = all resolved)\n\n=== App.test.tsx imports ===\nimport { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';\nimport { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';\nimport App from './App';\nimport type { HydrationResult } from './api/client';\nimport { FakeEventSource, fakeEventSourceFactory } from './test-utils/fakeEventSource';\nimport {\n  BASE_TS,\n  makeAnomaly,\n  makeBucket,\n  makeDevice,\n  makeKpis,\n  makeReading,\n  makeSnapshot,\n} from './test-utils/fixtures';\nimport { stubMatchMedia } from './test-utils/matchMedia';\n\nconst streamOptions = {\n  url: 'http://api.test/api/stream',\n  factory: fakeEventSourceFactory,\n  baseDelayMs: 100,\n\n=== describe blocks ===\n46:describe('App', () => {\n136:});\n138:describe('App theming', () => {\n182:});\n184:describe('App motion layer integration', () => {\n273:});",
+  "stderr": "",
+  "tests": [],
+  "stackFrames": [],
+  "probes": [],
+  "parseError": null,
+  "timestamp": "2026-08-09T21:51:19.625Z"
+}

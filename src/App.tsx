@@ -13,7 +13,9 @@ import DeviceHealthGrid from './components/DeviceHealthGrid';
 import KpiTiles from './components/KpiTiles';
 import MetricChart from './components/MetricChart';
 import StatusBanners from './components/StatusBanners';
+import ThemeToggle from './components/ThemeToggle';
 import { useAnalyticsStream, type UseAnalyticsStreamOptions } from './hooks/useAnalyticsStream';
+import { useTheme } from './hooks/useTheme';
 import { appendSnapshot, emptySeries, type RollingSeries } from './state/rollingSeries';
 import { METRICS, type AnomalyRecord, type DeviceHealth, type Kpis } from './types';
 
@@ -73,6 +75,7 @@ function toViewModel(
 }
 
 export default function App({ streamOptions, hydrateFn = hydrate, chartWidth }: AppProps) {
+  const { theme, toggleTheme } = useTheme();
   const { snapshot, connectionState, lastFrameTs } = useAnalyticsStream(streamOptions ?? {});
   const { hydration, error } = useHydration(hydrateFn);
   const [series, setSeries] = useState<RollingSeries>(emptySeries);
@@ -92,6 +95,7 @@ export default function App({ streamOptions, hydrateFn = hydrate, chartWidth }: 
         {lastFrameTs !== null && (
           <span data-testid="last-frame-ts">last frame {new Date(lastFrameTs).toISOString()}</span>
         )}
+        <ThemeToggle theme={theme} onToggle={toggleTheme} />
       </header>
 
       <StatusBanners stale={view.stale} connectionState={connectionState} />

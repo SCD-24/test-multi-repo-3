@@ -37,6 +37,17 @@ describe('MetricChart', () => {
     expect(container.querySelectorAll('.recharts-line-dot')).toHaveLength(3);
   });
 
+  it('wires the chart strokes to the theme tokens, not hard-coded colours', () => {
+    const { container } = render(
+      <MetricChart metric="temperature" points={points(3)} width={400} height={200} />,
+    );
+    expect(container.querySelector('.recharts-line-curve')).toHaveAttribute(
+      'stroke',
+      'var(--chart-line)',
+    );
+    expect(container.querySelector('.recharts-cartesian-grid')).toBeInTheDocument();
+  });
+
   it('renders more dots as the series grows', () => {
     const { container, rerender } = render(
       <MetricChart metric="power_draw" points={points(2)} width={400} />,
