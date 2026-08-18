@@ -17,6 +17,7 @@ import {
   YAxis,
 } from 'recharts';
 import type { SeriesPoint } from '../state/rollingSeries';
+import type { ChartColors } from '../theme';
 import { METRIC_LABELS, METRIC_UNITS, type Metric } from '../types';
 
 export interface MetricChartProps {
@@ -25,6 +26,12 @@ export interface MetricChartProps {
   /** Fixed width forces a deterministic (non-responsive) render, used by tests. */
   width?: number;
   height?: number;
+  /**
+   * Required, with no default: a chart that quietly fell back to one palette
+   * would be the single element on the page disagreeing with the active theme,
+   * which is exactly the per-component override this system exists to avoid.
+   */
+  colors: ChartColors;
 }
 
 /** Axis tick: only the clock time matters at this resolution. */
@@ -36,14 +43,14 @@ export function formatWindowStart(windowStart: number): string {
   });
 }
 
-function ChartBody({ metric, points, width, height = 200 }: MetricChartProps) {
+function ChartBody({ metric, points, width, height = 200, colors }: MetricChartProps) {
   const chart = (
     <LineChart data={points} {...(width === undefined ? {} : { width })} height={height}>
-      <CartesianGrid strokeDasharray="3 3" stroke="#232c38" />
-      <XAxis dataKey="windowStart" tickFormatter={formatWindowStart} stroke="#93a1b1" />
-      <YAxis stroke="#93a1b1" unit={METRIC_UNITS[metric]} />
+      <CartesianGrid strokeDasharray="3 3" stroke={colors.grid} />
+      <XAxis dataKey="windowStart" tickFormatter={formatWindowStart} stroke={colors.axis} />
+      <YAxis stroke={colors.axis} unit={METRIC_UNITS[metric]} />
       <Tooltip labelFormatter={(label: number) => formatWindowStart(label)} />
-      <Line type="monotone" dataKey="avg" stroke="#4aa3ff" dot isAnimationActive={false} />
+      <Line type="monotone" dataKey="avg" stroke={colors.line} dot isAnimationActive={false} />
     </LineChart>
   );
   if (width !== undefined) return chart;

@@ -14,7 +14,9 @@ import KpiTiles from './components/KpiTiles';
 import MetricChart from './components/MetricChart';
 import StatusBanners from './components/StatusBanners';
 import { useAnalyticsStream, type UseAnalyticsStreamOptions } from './hooks/useAnalyticsStream';
+import { useTheme } from './hooks/useTheme';
 import { appendSnapshot, emptySeries, type RollingSeries } from './state/rollingSeries';
+import { nextTheme, chartColors } from './theme';
 import { METRICS, type AnomalyRecord, type DeviceHealth, type Kpis } from './types';
 
 export interface AppProps {
@@ -74,6 +76,7 @@ function toViewModel(
 
 export default function App({ streamOptions, hydrateFn = hydrate, chartWidth }: AppProps) {
   const { snapshot, connectionState, lastFrameTs } = useAnalyticsStream(streamOptions ?? {});
+  const { theme, cycle } = useTheme();
   const { hydration, error } = useHydration(hydrateFn);
   const [series, setSeries] = useState<RollingSeries>(emptySeries);
 
@@ -91,6 +94,15 @@ export default function App({ streamOptions, hydrateFn = hydrate, chartWidth }: 
         {lastFrameTs !== null && (
           <span data-testid="last-frame-ts">last frame {new Date(lastFrameTs).toISOString()}</span>
         )}
+        <button
+          type="button"
+          className="theme-toggle"
+          data-testid="theme-toggle"
+          aria-label={`Theme: ${theme}. Switch to ${nextTheme(theme)}.`}
+          onClick={cycle}
+        >
+          {theme}
+        </button>
       </header>
 
       <StatusBanners stale={view.stale} connectionState={connectionState} />
@@ -108,6 +120,7 @@ export default function App({ streamOptions, hydrateFn = hydrate, chartWidth }: 
             key={metric}
             metric={metric}
             points={series[metric]}
+            colors={chartColors(theme)}
             {...(chartWidth === undefined ? {} : { width: chartWidth })}
           />
         ))}

@@ -88,6 +88,12 @@ Three "not live" signals are distinct and can appear together:
 | `stale` badge on a panel | The API is reachable but *it* lost the generator feed. |
 | A device shown `stale` / `offline` | That single device stopped reporting — the generator injects dropouts deliberately. |
 
+The theme toggle lives in the header and cycles dark -> light -> green -> dark on click. The
+choice is remembered across reloads in `localStorage` under the key `dashboard-theme` (falling
+back to dark if unset or unreadable), so a first-time visitor sees dark. Each theme is a complete
+palette — surfaces, text, banners and the chart line colors all move together, never one in
+isolation.
+
 ### Contract note
 
 `src/types.ts` mirrors the Analytics API's domain types; it is deliberately still **not** a shared

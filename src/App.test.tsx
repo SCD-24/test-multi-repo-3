@@ -1,8 +1,10 @@
 import { act, render, screen, waitFor, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import App from './App';
 import type { HydrationResult } from './api/client';
 import { FakeEventSource, fakeEventSourceFactory } from './test-utils/fakeEventSource';
+import { chartColors } from './theme';
 import {
   BASE_TS,
   makeAnomaly,
@@ -131,5 +133,85 @@ describe('App', () => {
     await waitFor(() => expect(screen.getByTestId('device-dev-hydrated-1')).toBeInTheDocument());
     unmount();
     expect(source.closed).toBe(true);
+  });
+});
+
+describe('App theming', () => {
+  beforeEach(() => {
+    FakeEventSource.reset();
+    window.localStorage.clear();
+  });
+
+  afterEach(() => {
+    vi.useRealTimers();
+    window.localStorage.clear();
+    document.documentElement.removeAttribute('style');
+    delete document.documentElement.dataset.theme;
+  });
+
+  it('shows a theme toggle in the header', async () => {
+    renderApp();
+    await waitFor(() => expect(screen.getByTestId('device-dev-hydrated-1')).toBeInTheDocument());
+
+    const header = within(screen.getByRole('banner'));
+    expect(header.getByTestId('theme-toggle')).toBeInTheDocument();
+    expect(header.getByTestId('theme-toggle')).toHaveAccessibleName(/theme/i);
+  });
+
+  it('cycles the theme through all three palettes on repeated clicks', async () => {
+    renderApp();
+    await waitFor(() => expect(screen.getByTestId('device-dev-hydrated-1')).toBeInTheDocument());
+
+    const user = userEvent.setup();
+    const toggle = screen.getByTestId('theme-toggle');
+
+    await user.click(toggle);
+    expect(document.documentElement.dataset.theme).toBe('light');
+
+    await user.click(toggle);
+    expect(document.documentElement.dataset.theme).toBe('green');
+
+    await user.click(toggle);
+    expect(document.documentElement.dataset.theme).toBe('dark');
+  });
+
+  it('changes the chart line color with the theme', async () => {
+    const { container } = renderApp();
+    await waitFor(() => expect(screen.getByTestId('device-dev-hydrated-1')).toBeInTheDocument());
+
+    for (let index = 0; index < 2; index += 1) {
+      act(() =>
+        FakeEventSource.last().emitSnapshot(
+          makeSnapshot({
+            latestBuckets: [
+              makeBucket({ metric: 'temperature', windowStart: BASE_TS + index * 10_000, avg: 23.4 }),
+            ],
+          }),
+        ),
+      );
+    }
+
+    expect(container.querySelector('.recharts-line-curve')).toHaveAttribute(
+      'stroke',
+      chartColors('dark').line,
+    );
+
+    const user = userEvent.setup();
+    await user.click(screen.getByTestId('theme-toggle'));
+
+    expect(container.querySelector('.recharts-line-curve')).toHaveAttribute(
+      'stroke',
+      chartColors('light').line,
+    );
+  });
+
+  it('applies a theme already in localStorage on first paint', async () => {
+    window.localStorage.setItem('dashboard-theme', 'green');
+
+    renderApp();
+    await waitFor(() => expect(screen.getByTestId('theme-toggle')).toBeInTheDocument());
+
+    expect(document.documentElement.dataset.theme).toBe('green');
+    expect(screen.getByTestId('theme-toggle')).toHaveTextContent('green');
   });
 });

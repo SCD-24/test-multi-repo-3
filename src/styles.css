@@ -1,3 +1,7 @@
+/* Static dark-theme fallbacks. These match src/theme.ts THEME_TOKENS.dark and
+   are overwritten on :root by the runtime applyTheme() call once the app
+   mounts, so a build with JS disabled or before hydration still renders
+   correctly in dark. */
 :root {
   --bg: #0f1319;
   --panel: #171d26;
@@ -7,6 +11,13 @@
   --online: #35c46a;
   --stale: #e0b341;
   --offline: #e05c5c;
+  --banner-stale-bg: #4a3a10;
+  --banner-stale-text: #f3d488;
+  --banner-offline-bg: #4a1616;
+  --banner-offline-text: #f0a5a5;
+  --chart-grid: #232c38;
+  --chart-axis: #93a1b1;
+  --chart-line: #4aa3ff;
   color-scheme: dark;
 }
 
@@ -98,15 +109,15 @@ body {
 }
 
 .banner-api-stale {
-  background: #4a3a10;
+  background: var(--banner-stale-bg);
   border: 1px solid var(--stale);
-  color: #f3d488;
+  color: var(--banner-stale-text);
 }
 
 .banner-ui-disconnected {
-  background: #4a1616;
+  background: var(--banner-offline-bg);
   border: 1px solid var(--offline);
-  color: #f0a5a5;
+  color: var(--banner-offline-text);
 }
 
 .anomaly-list {
@@ -126,4 +137,21 @@ body {
 .empty {
   color: var(--muted);
   font-style: italic;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.theme-toggle {
+  margin-left: auto;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  color: var(--text);
+  border-radius: 6px;
+  padding: 4px 10px;
+  cursor: pointer;
+  text-transform: capitalize;
 }
